@@ -1,3 +1,8 @@
+#### Name: Alivarthy Akshaya
+#### Student ID: STU-00057
+#### Organization: GIR Technologies
+#### Internship Domain: DevSecOps
+
 # Day 2 – EC2 Pricing, Spot Instances
 
 ## EC2 Pricing Models
