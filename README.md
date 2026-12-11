@@ -7,6 +7,8 @@
 
 ## EC2 Pricing Models
 
+<img width="1012" height="527" alt="image" src="https://github.com/user-attachments/assets/60b5d08b-2f8e-4504-8c9f-90a125dfa118" />
+
 1. **On-Demand:** No long-term commitment. Pay only for what you use. Linux/Ubuntu instances are billed per second with a 60-second minimum.
 2. **Spot:** Offers up to 90% discount using spare AWS capacity. AWS can interrupt instances with a 2-minute warning.
 3. **Reserved Instances:** Offers up to 72% discount with a 1-year or 3-year commitment. Payment options include All Upfront, Partial Upfront, and No Upfront.
