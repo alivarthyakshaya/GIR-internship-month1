@@ -29,10 +29,10 @@
 <img width="1245" height="987" alt="WhatsApp Image 2026-12-11 at 2 48 29 PM" src="https://github.com/user-attachments/assets/eb780c72-955a-49e6-8dd3-dde5a01edf4a" />
 
 ### Step-2
-<img width="1217" height="725" alt="WhatsApp Image 2026-12-11 at 2 48 30 PM (1)" src="https://github.com/user-attachments/assets/2ff06c62-037f-4ce4-bfdd-adf4f474e7f7" />
+<img width="1246" height="981" alt="WhatsApp Image 2026-12-11 at 2 48 30 PM" src="https://github.com/user-attachments/assets/1e6e17d1-4479-4882-9007-c4b593e802c7" />
 
 ### Step-3
-<img width="1246" height="981" alt="WhatsApp Image 2026-12-11 at 2 48 30 PM" src="https://github.com/user-attachments/assets/1e6e17d1-4479-4882-9007-c4b593e802c7" />
+<img width="1217" height="725" alt="WhatsApp Image 2026-12-11 at 2 48 30 PM (1)" src="https://github.com/user-attachments/assets/2ff06c62-037f-4ce4-bfdd-adf4f474e7f7" />
 
 ### Step-4
 <img width="1600" height="859" alt="WhatsApp Image 2026-12-11 at 2 48 31 PM" src="https://github.com/user-attachments/assets/441b80f8-8f7f-46e3-82c4-cafbc54046a2" />
