@@ -188,6 +188,7 @@ git status
 
 Git displays the newly created file as an untracked file because it has not yet been added to the staging area.
 
+
 ### Step 5 – Move Files to the Staging Area
 
 ```bash
@@ -209,6 +210,7 @@ git commit -m "Initial commit"
 ```
 
 This saves the staged files in the local repository.
+
 
 ### Step 7 – Connect to GitHub
 
@@ -300,14 +302,23 @@ The following operations will be documented:
 3. Creating and adding project files.
 4. Checking the working directory using `git status`.
 5. Moving files into the staging area using `git add`.
+
+<img width="985" height="1067" alt="image" src="https://github.com/user-attachments/assets/84ae9c4e-8d68-46c3-bedc-031da551cf81" />
+
+<img width="1146" height="867" alt="image" src="https://github.com/user-attachments/assets/f20e37ef-aa0d-471f-941b-1d7f8336a8e5" />
+
 6. Committing changes to the local repository.
 7. Viewing commit history using `git log`.
+
+<img width="1130" height="676" alt="image" src="https://github.com/user-attachments/assets/56ecf2dc-356f-47ae-9c86-fbadef700609" />
+
 8. Connecting the local repository to GitHub.
 9. Checking the remote URL using `git remote -v`.
 10. Pushing the project to GitHub using `git push origin main`.
 11. Verifying the uploaded files on GitHub.
 
-*Screenshots and descriptions for each practical step will be included here.*
+<img width="1388" height="678" alt="image" src="https://github.com/user-attachments/assets/21b17c2b-4063-4696-94f1-8fbb52ac6aa7" />
+
 
 ## 8. Conclusion
 
