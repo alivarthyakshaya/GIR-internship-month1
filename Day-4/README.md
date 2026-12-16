@@ -28,6 +28,9 @@ Version Control is a system used to record and manage changes made to files over
 
 It allows developers to maintain different versions of a project and return to an earlier version whenever required.
 
+<img width="1192" height="567" alt="image" src="https://github.com/user-attachments/assets/706cfdae-b95e-407e-831b-f1767b6e4722" />
+
+
 ### Why is Version Control Important?
 
 - **Change Tracking:** Records modifications made to project files.
