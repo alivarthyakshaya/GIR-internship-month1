@@ -72,6 +72,9 @@ Project
 
 Each feature branch can be developed independently before being integrated into the main branch.
 
+<img width="945" height="1092" alt="image" src="https://github.com/user-attachments/assets/12baff44-3024-460f-81ce-f2dcb9b75143" />
+
+
 ## 4. Creating and Managing Branches
 
 Git provides commands to create, view and delete branches.
@@ -127,6 +130,8 @@ An older command that can also be used is:
 git checkout feature
 ```
 
+<img width="941" height="1077" alt="image" src="https://github.com/user-attachments/assets/e4d181ef-da31-4a0d-8677-ea80ba626985" />
+
 **Note:** Git generally requires the working directory to be in a suitable state before switching branches. Uncommitted changes may need to be committed or safely stored.
 
 ## 6. Understanding Git Branch Workflow
@@ -154,6 +159,19 @@ git add .
 
 git commit -m "Add new feature"
 ```
+<img width="915" height="938" alt="image" src="https://github.com/user-attachments/assets/b7881bd3-0b24-4230-bfb6-7d8d28e04766" />
+
+#
+
+<img width="701" height="1102" alt="image" src="https://github.com/user-attachments/assets/ed65603a-6a4d-4bb8-b39b-a1d844e56b5f" />
+
+#
+
+<img width="660" height="1108" alt="image" src="https://github.com/user-attachments/assets/0a0b17c0-294a-4454-b977-f61111ba2464" />
+
+#
+
+<img width="500" height="997" alt="image" src="https://github.com/user-attachments/assets/c0fa0183-c374-4cba-aab2-3ba3b9ba842f" />
 
 The feature is now saved in its own branch and can be merged later.
 
