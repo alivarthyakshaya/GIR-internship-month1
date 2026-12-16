@@ -1,432 +1,314 @@
 #### Name: Alivarthy Akshaya
 #### Student ID: STU-00057
+#### Internship: DevSecOps
 #### Organization: GIR Technologies
-#### Internship Domain: DevSecOps
 
-# Day 4 – Git Fundamentals
+# Day 5 – Git Fundamentals: Understanding the Four Stages
 
-## 1. Introduction and Learning Objectives
+## Overview
 
-The objective of this session is to understand Git, GitHub and the basic concepts of version control. Git helps developers track project changes, maintain different versions of files and collaborate efficiently.
+This session focused on the fundamentals of Git and how version control helps developers manage changes in their projects.
 
-Topics covered:
+The main focus was understanding the four stages of Git: Working Directory, Staging Area, Local Repository and Remote Repository.
 
-- Introduction to Version Control Systems.
-- Understanding Git and GitHub.
-- Installing and configuring Git.
-- Creating and managing repositories.
-- Basic Git commands.
-- Staging and committing changes.
-- Working with branches.
-- Merging branches.
-- Connecting local and remote repositories.
-- Understanding GitHub collaboration.
+The practical workflow involved creating a repository, adding files, tracking changes, committing them and uploading the project to GitHub.
 
-## 2. Understanding Version Control
+## Objectives
 
-Version Control is a system used to record and manage changes made to files over time.
+- Understand the purpose of version control.
+- Learn the basic concepts of Git.
+- Identify the four stages of Git.
+- Initialize and manage a local repository.
+- Stage and commit project changes.
+- Connect a local repository to GitHub.
+- Push committed changes to a remote repository.
 
-It allows developers to maintain different versions of a project and return to an earlier version whenever required.
+## 1. Understanding Version Control
 
-### Why is Version Control Important?
+Version control is a method of maintaining and tracking changes made to files in a project.
 
-- **Change Tracking:** Records modifications made to project files.
-- **Version Management:** Maintains the history of a project.
-- **Collaboration:** Allows multiple developers to work on the same project.
-- **Recovery:** Helps restore previous versions when mistakes occur.
-- **Accountability:** Helps identify who made particular changes.
+It helps developers manage different versions of their work and provides a record of modifications over time.
 
-### Types of Version Control Systems
+<img width="1192" height="567" alt="Screenshot 2026-12-16 144308" src="https://github.com/user-attachments/assets/de8cee1c-8a6c-43d5-869a-318446be5f6c" />
 
-| Type | Description |
-|---|---|
-| Local Version Control | Stores file versions on the local computer. |
-| Centralized Version Control | Maintains a central server containing project versions. |
-| Distributed Version Control | Provides each developer with a local copy of the repository and its history. |
 
-Git is an example of a Distributed Version Control System (DVCS).
+### Importance of Version Control
 
-## 3. Git and GitHub
+- **Change History:** Keeps track of modifications made to project files.
+- **Backup and Recovery:** Helps restore previously committed versions.
+- **Team Collaboration:** Allows multiple developers to work on a shared project.
+- **Organization:** Maintains a structured history of development activities.
+- **Accountability:** Commit records help identify the changes made by contributors.
 
-Although Git and GitHub are commonly used together, they serve different purposes.
+## 2. Introduction to Git
 
-### Git
+Git is a free and open-source Distributed Version Control System (DVCS).
 
-Git is a free and open-source distributed version control system used to track changes in source code.
+It records changes made to files and stores them as commits in a repository. Developers can maintain their work locally and share it with others through remote platforms such as GitHub.
 
-It allows developers to:
-- Maintain project history.
-- Create branches.
-- Compare file changes.
-- Revert unwanted modifications.
-- Work on projects offline.
+### Important Features of Git
 
-### GitHub
+- Tracks changes in source code.
+- Maintains project history.
+- Supports offline development.
+- Allows developers to create branches.
+- Helps combine contributions from multiple developers.
+- Supports communication between local and remote repositories.
 
-GitHub is a cloud-based platform used to host Git repositories.
+## 3. The Four Stages of Git
 
-It provides features such as:
-- Repository hosting.
-- Team collaboration.
-- Pull requests.
-- Issue tracking.
-- Code reviews.
-- Project management.
+Git follows a workflow in which changes move through four main stages before they are shared with others.
 
-### Difference Between Git and GitHub
+<img width="697" height="433" alt="Screenshot 2026-12-16 202159" src="https://github.com/user-attachments/assets/0f4516eb-bb23-4381-9702-ffd96c2feb4a" />
 
-| Git | GitHub |
-|---|---|
-| A version control tool. | A cloud-based hosting platform. |
-| Works locally on a computer. | Provides online repository hosting. |
-| Tracks changes in files. | Helps share and collaborate on projects. |
-| Uses commands such as `commit` and `branch`. | Provides features such as pull requests and issues. |
 
-## 4. Installing and Configuring Git
+### Stage 1 – Working Directory
 
-Git must be installed before using Git commands.
+The working directory is the folder where the project files are stored.
 
-After installation, users should configure their identity so that Git can associate commits with the correct author.
+Whenever a file is created, edited or deleted, the modification initially appears in the working directory.
 
-### Basic Configuration Commands
-
-```bash
-git --version
-```
-Displays the installed Git version.
-
-```bash
-git config --global user.name "Your Name"
-```
-Sets the username for Git commits.
-
-```bash
-git config --global user.email "your-email@example.com"
-```
-Sets the email address associated with commits.
-
-```bash
-git config --list
-```
-Displays the current Git configuration.
-
-**Note:** The global configuration applies to all repositories for the current user unless overridden by repository-specific settings.
-
-## 5. Git Repository
-
-A repository (repo) is a storage location where project files and their version history are maintained.
-
-Git repositories are of two types:
-
-- **Local Repository:** Stored on the user's computer.
-- **Remote Repository:** Hosted on an online platform such as GitHub.
-
-### Creating a Repository
-
-A new repository can be initialized using:
-
-```bash
-git init
-```
-
-This command initializes Git tracking in the current directory and creates a hidden `.git` folder.
-
-The `.git` directory stores the repository's configuration, objects and version history.
-
-### Checking Repository Status
+**Command:**
 
 ```bash
 git status
 ```
 
-Displays the current state of the working directory and staging area.
+This command displays the current repository status and identifies modified, untracked and staged files.
 
-## 6. Basic Git Commands
+### Stage 2 – Staging Area
 
-Git provides several commands to manage files and track project changes.
+The staging area is an intermediate location where changes are selected before creating a commit.
 
-| Command | Purpose |
-|---|---|
-| `git init` | Creates a new Git repository. |
-| `git status` | Shows the current repository status. |
-| `git add filename` | Adds a specific file to the staging area. |
-| `git add .` | Stages all changes in the current directory. |
-| `git commit -m "message"` | Saves staged changes as a commit. |
-| `git log` | Displays commit history. |
-| `git diff` | Shows unstaged changes. |
-| `git clone URL` | Creates a local copy of a remote repository. |
-| `git branch` | Lists local branches. |
-| `git checkout branch-name` | Switches to another branch. |
-| `git push` | Uploads local commits to a remote repository. |
-| `git pull` | Fetches and integrates remote changes. |
+The `git add` command is used to move changes from the working directory into the staging area.
 
-## 7. Understanding the Git Workflow
-
-Git follows a basic workflow when changes are made to a project.
-
-The workflow mainly consists of three areas:
-
-### A. Working Directory
-
-This is the folder where project files are created, modified or deleted.
-
-### B. Staging Area
-
-The staging area contains changes selected for the next commit.
-
-The `git add` command moves changes into this area.
-
-### C. Local Repository
-
-The local repository stores committed changes and maintains the project's history.
-
-The `git commit` command records the staged changes.
-
-### Basic Workflow
+**To stage a particular file:**
 
 ```bash
-git init
+git add filename
+```
+
+**To stage all changes:**
+
+```bash
 git add .
-git commit -m "Initial commit"
 ```
 
-**Workflow Explanation:**
-
-1. Create or modify files in the working directory.
-2. Use `git add` to select changes.
-3. Use `git commit` to save the changes.
-4. Continue making changes and create additional commits when required.
-
-## 8. Git Commits and History
-
-A commit is a saved snapshot of the staged changes in a Git repository.
-
-Each commit contains information such as:
-
-- Commit ID (hash).
-- Author information.
-- Date and time.
-- Commit message.
-- Reference to its parent commit.
-
-### Common Commit Commands
+To verify the staged files:
 
 ```bash
-git commit -m "Add project files"
+git status
 ```
-Creates a commit with a descriptive message.
+
+Only the changes added to the staging area will be included in the next commit.
+
+### Stage 3 – Local Repository
+
+After staging the required files, the changes can be saved in the local repository using a commit.
+
+A commit acts as a checkpoint in the project's development history.
+
+**Command:**
 
 ```bash
-git log
+git commit -m "Initial project commit"
 ```
-Displays detailed commit history.
+
+The message should briefly describe the changes included in the commit.
+
+To view the saved commit history:
 
 ```bash
 git log --oneline
 ```
-Displays commit history in a compact format.
 
-```bash
-git show
-```
-Displays information about a particular commit.
+This displays the commits in a compact format.
 
-Writing meaningful commit messages makes it easier to understand the changes made throughout a project.
+### Stage 4 – Remote Repository
 
-## 9. Branching in Git
+A remote repository is a version of the project hosted on an external platform such as GitHub.
 
-A branch is an independent line of development within a repository.
+It allows developers to upload their local commits and share their project with others.
 
-Branches allow developers to work on new features or fix bugs without directly modifying the main development branch.
-
-### Advantages of Branching
-
-- Supports parallel development.
-- Keeps new features separate from existing code.
-- Makes experimentation safer.
-- Simplifies collaboration among developers.
-
-### Common Branch Commands
-
-```bash
-git branch
-```
-Displays the available local branches.
-
-```bash
-git branch feature
-```
-Creates a new branch named `feature`.
-
-```bash
-git switch feature
-```
-Switches to the specified branch.
-
-```bash
-git switch -c new-feature
-```
-Creates a new branch and switches to it.
-
-```bash
-git branch -d feature
-```
-Deletes a merged local branch.
-
-## 10. Merging Branches
-
-Merging is the process of combining changes from one branch into another.
-
-For example, after completing work on a feature branch, its changes can be merged into the main branch.
-
-### Basic Merge Process
-
-```bash
-git switch main
-git merge feature
-```
-
-**Explanation:**
-
-1. Switch to the branch that should receive the changes.
-2. Execute the merge command.
-3. Git combines the changes from the specified branch.
-4. Verify the merged files and commit history.
-
-### Merge Conflicts
-
-A merge conflict occurs when Git cannot automatically combine changes from different branches.
-
-This commonly happens when different branches modify the same part of a file.
-
-**Steps to Resolve a Merge Conflict:**
-
-1. Identify the files containing conflicts.
-2. Open the affected files.
-3. Review the conflicting changes.
-4. Edit the file to keep the intended content.
-5. Stage the resolved files using `git add`.
-6. Complete the merge by creating a commit if required.
-
-## 11. Working with Remote Repositories
-
-A remote repository is a version of the project hosted on an online platform such as GitHub.
-
-It allows developers to share code and synchronize changes between local and remote repositories.
-
-### Common Remote Commands
-
-**1. Adding a Remote Repository**
-
-```bash
-git remote add origin <repository-url>
-```
-
-Connects the local repository to a remote repository named `origin`.
-
-**2. Viewing Remote Connections**
-
-```bash
-git remote -v
-```
-
-Displays the configured remote repository URLs.
-
-**3. Pushing Changes**
+**Command:**
 
 ```bash
 git push origin main
 ```
 
-Uploads local commits from the main branch to the remote repository.
+This uploads the commits from the local `main` branch to the remote repository named `origin`.
 
-**4. Pulling Changes**
+### Summary of the Four Stages
 
-```bash
-git pull origin main
-```
+| Stage | Description | Command |
+|---|---|---|
+| Working Directory | Create and modify project files. | `git status` |
+| Staging Area | Select changes for the next commit. | `git add .` |
+| Local Repository | Save changes as commits. | `git commit -m "message"` |
+| Remote Repository | Upload commits to GitHub. | `git push origin main` |
 
-Fetches changes from the remote main branch and integrates them into the current branch.
+## 4. Practical – Creating and Uploading a Git Repository
 
-**5. Fetching Changes**
+The following steps demonstrate how a project can be created locally and uploaded to GitHub.
 
-```bash
-git fetch origin
-```
+### Step 1 – Create a Project Folder
 
-Downloads updates from the remote repository without automatically merging them into the current branch.
-
-## 12. Cloning a Repository
-
-Cloning is the process of creating a local copy of an existing remote repository.
-
-It downloads the project files and repository history to the local computer.
-
-### Command
+Create a new folder named `git-demo` and navigate into it.
 
 ```bash
-git clone <repository-url>
+mkdir git-demo
+cd git-demo
 ```
 
-### Benefits of Cloning
+### Step 2 – Initialize the Repository
 
-- Provides access to existing project files.
-- Allows developers to work on a local copy.
-- Helps contribute to shared projects.
-- Maintains the repository's commit history.
+Initialize Git inside the project folder.
 
-## 13. Git Ignore
-
-The `.gitignore` file specifies files and directories that Git should ignore.
-
-These files will not be included in Git's normal untracked-file listings or staged automatically.
-
-### Common Examples
-
-```gitignore
-# Environment files
-.env
-
-# Python cache
-__pycache__/
-
-# Log files
-*.log
-
-# Dependency folders
-node_modules/
-
-# Temporary files
-*.tmp
+```bash
+git init
 ```
 
-### Importance of .gitignore
+This creates a local Git repository and generates a hidden `.git` directory to maintain repository information and history.
 
-- Prevents unnecessary files from being tracked.
-- Keeps repositories organized.
-- Helps avoid uploading sensitive configuration files.
-- Reduces unwanted files in the repository.
+### Step 3 – Add Project Files
 
-**Important:** Adding a file to `.gitignore` does not automatically stop tracking it if it has already been committed.
+Create a README file as an example.
 
-## 14. Practical Implementation
+```bash
+echo "# Git Demo Project" > README.md
+```
 
-The practical activities performed during the Git Fundamentals session will be documented here.
+The file is now present in the working directory.
 
-The following activities will be included:
+### Step 4 – Check Repository Status
 
-- Installing and configuring Git.
-- Creating a local repository.
-- Initializing Git using `git init`.
-- Adding and committing files.
-- Viewing commit history.
-- Creating and switching branches.
-- Merging branches.
-- Connecting a local repository to GitHub.
-- Pushing changes to a remote repository.
+```bash
+git status
+```
 
-*Screenshots and practical explanations will be added after completing the activities.*
+Git displays the newly created file as an untracked file because it has not yet been added to the staging area.
 
-## 15. Conclusion
+### Step 5 – Move Files to the Staging Area
 
-Git is an essential tool in software development because it helps maintain project history, manage changes and support collaboration. GitHub extends these capabilities by providing an online platform for hosting and sharing repositories. Understanding Git commands, commits, branches and remote repositories provides a strong foundation for working with collaborative development and DevSecOps workflows.
+```bash
+git add .
+```
+
+Check the status again:
+
+```bash
+git status
+```
+
+The file should now appear under changes to be committed.
+
+### Step 6 – Commit the Changes
+
+```bash
+git commit -m "Initial commit"
+```
+
+This saves the staged files in the local repository.
+
+### Step 7 – Connect to GitHub
+
+Create a new repository on GitHub and copy its repository URL.
+
+Connect the local repository to GitHub using:
+
+```bash
+git remote add origin <repository-url>
+```
+
+Replace `<repository-url>` with the actual URL of your GitHub repository.
+
+To check the remote connection:
+
+```bash
+git remote -v
+```
+
+This displays the configured remote repository addresses.
+
+### Step 8 – Push the Project to GitHub
+
+If the current branch is named `main`, execute:
+
+```bash
+git push -u origin main
+```
+
+If the branch has a different name, rename it before pushing:
+
+```bash
+git branch -M main
+git push -u origin main
+```
+
+The `-u` option establishes an upstream tracking relationship for future pushes.
+
+### Step 9 – Verify the Uploaded Files
+
+Use the following commands to check the repository:
+
+```bash
+git status
+git log --oneline
+git remote -v
+```
+
+Finally, open the GitHub repository and verify that the project files and commit history are visible.
+
+## 5. Git Commands – Quick Reference
+
+| Command | Function |
+|---|---|
+| `git init` | Initializes a Git repository. |
+| `git status` | Displays the current repository status. |
+| `git add filename` | Adds a selected file to staging. |
+| `git add .` | Stages all changes. |
+| `git commit -m "message"` | Saves staged changes locally. |
+| `git log` | Displays commit history. |
+| `git log --oneline` | Shows compact commit history. |
+| `git remote -v` | Displays remote repository details. |
+| `git remote add origin URL` | Connects a remote repository. |
+| `git push origin main` | Uploads local commits to GitHub. |
+| `git pull` | Fetches and integrates remote changes. |
+| `git clone URL` | Copies a remote repository locally. |
+
+## 6. Important Git Terminology
+
+- **Version Control:** A method of recording and managing file changes.
+- **Repository:** A location containing project files and their Git history.
+- **Working Directory:** The folder where project modifications take place.
+- **Staging Area:** The area where changes are selected before committing.
+- **Commit:** A saved checkpoint representing staged changes.
+- **Remote Repository:** A repository hosted on an online platform.
+- **Origin:** The commonly used default name for a remote repository.
+- **Main:** The primary branch used in this practical.
+- **Push:** Transfers local commits to a remote repository.
+- **Pull:** Retrieves and integrates changes from a remote repository.
+
+## 7. Practical Implementation
+
+The practical implementation screenshots will be added here after completing the activities.
+
+The following operations will be documented:
+
+1. Creating the `git-demo` project folder.
+2. Initializing the Git repository using `git init`.
+3. Creating and adding project files.
+4. Checking the working directory using `git status`.
+5. Moving files into the staging area using `git add`.
+6. Committing changes to the local repository.
+7. Viewing commit history using `git log`.
+8. Connecting the local repository to GitHub.
+9. Checking the remote URL using `git remote -v`.
+10. Pushing the project to GitHub using `git push origin main`.
+11. Verifying the uploaded files on GitHub.
+
+*Screenshots and descriptions for each practical step will be included here.*
+
+## 8. Conclusion
+
+Git provides an effective way to track project modifications and maintain different versions of files. Understanding its four stages helps explain how changes move from the working directory to the staging area, local repository and finally to a remote repository. The practical exercise demonstrated how to initialize a repository, commit project files and upload them to GitHub. These fundamentals are useful for managing code and collaborating on software development projects.
