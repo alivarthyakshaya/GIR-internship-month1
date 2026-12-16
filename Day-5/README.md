@@ -3,329 +3,430 @@
 #### Organization: GIR Technologies
 #### Internship Domain: DevSecOps
 
-# Day 5 – Amazon VPC (Virtual Private Cloud)
+# Day 4 – Git Fundamentals
 
-## 1. Overview and Objectives
+## 1. Introduction and Learning Objectives
 
-The objective of this session is to understand Amazon Virtual Private Cloud (VPC) and how networking is configured in AWS.
+The objective of this session is to understand Git, GitHub and the basic concepts of version control. Git helps developers track project changes, maintain different versions of files and collaborate efficiently.
 
-Amazon VPC provides a private and logically isolated network environment where AWS resources can communicate securely.
+Topics covered:
 
-The topics covered include:
+- Introduction to Version Control Systems.
+- Understanding Git and GitHub.
+- Installing and configuring Git.
+- Creating and managing repositories.
+- Basic Git commands.
+- Staging and committing changes.
+- Working with branches.
+- Merging branches.
+- Connecting local and remote repositories.
+- Understanding GitHub collaboration.
 
-- Introduction to Amazon VPC.
-- Understanding IP addresses and CIDR blocks.
-- Public and private subnets.
-- Internet Gateway and NAT Gateway.
-- Route tables and network routing.
-- Security Groups and Network ACLs.
-- VPC connectivity and network security.
+## 2. Understanding Version Control
 
-## 2. Introduction to Amazon VPC
+Version Control is a system used to record and manage changes made to files over time.
 
-Amazon Virtual Private Cloud (Amazon VPC) is an AWS service that allows users to create their own logically isolated virtual network within the AWS Cloud.
+It allows developers to maintain different versions of a project and return to an earlier version whenever required.
 
-It provides control over network configuration, including IP address ranges, subnets, routing and security settings.
+### Why is Version Control Important?
 
-AWS resources such as EC2 instances can be launched inside a VPC.
+- **Change Tracking:** Records modifications made to project files.
+- **Version Management:** Maintains the history of a project.
+- **Collaboration:** Allows multiple developers to work on the same project.
+- **Recovery:** Helps restore previous versions when mistakes occur.
+- **Accountability:** Helps identify who made particular changes.
 
-### Why do we use VPC?
+### Types of Version Control Systems
 
-- Provides an isolated networking environment.
-- Allows control over incoming and outgoing traffic.
-- Helps organize resources into public and private networks.
-- Supports secure communication between AWS resources.
-- Provides connectivity to the internet and other networks.
-
-## 3. Important Components of VPC
-
-A VPC consists of several networking components that work together.
-
-| Component | Purpose |
+| Type | Description |
 |---|---|
-| VPC | Provides an isolated virtual network. |
-| Subnet | Divides a VPC into smaller network sections. |
-| CIDR Block | Defines the IP address range of a network. |
-| Route Table | Determines where network traffic should go. |
-| Internet Gateway | Enables communication between a VPC and the internet. |
-| NAT Gateway | Allows private subnet resources to initiate internet connections. |
-| Security Group | Controls traffic at the resource or network interface level. |
-| Network ACL | Controls traffic entering and leaving a subnet. |
+| Local Version Control | Stores file versions on the local computer. |
+| Centralized Version Control | Maintains a central server containing project versions. |
+| Distributed Version Control | Provides each developer with a local copy of the repository and its history. |
 
-## 4. IP Addressing and CIDR Blocks
+Git is an example of a Distributed Version Control System (DVCS).
 
-An IP address is a numerical address assigned to a device or network interface to identify it within a network.
+## 3. Git and GitHub
 
-AWS VPC uses IP address ranges to manage communication between resources.
+Although Git and GitHub are commonly used together, they serve different purposes.
 
-### What is CIDR?
+### Git
 
-CIDR stands for Classless Inter-Domain Routing.
+Git is a free and open-source distributed version control system used to track changes in source code.
 
-It is a method used to represent IP address ranges using an IP address followed by a prefix length.
+It allows developers to:
+- Maintain project history.
+- Create branches.
+- Compare file changes.
+- Revert unwanted modifications.
+- Work on projects offline.
 
-**Example:**
+### GitHub
 
-```text
-10.0.0.0/16
+GitHub is a cloud-based platform used to host Git repositories.
+
+It provides features such as:
+- Repository hosting.
+- Team collaboration.
+- Pull requests.
+- Issue tracking.
+- Code reviews.
+- Project management.
+
+### Difference Between Git and GitHub
+
+| Git | GitHub |
+|---|---|
+| A version control tool. | A cloud-based hosting platform. |
+| Works locally on a computer. | Provides online repository hosting. |
+| Tracks changes in files. | Helps share and collaborate on projects. |
+| Uses commands such as `commit` and `branch`. | Provides features such as pull requests and issues. |
+
+## 4. Installing and Configuring Git
+
+Git must be installed before using Git commands.
+
+After installation, users should configure their identity so that Git can associate commits with the correct author.
+
+### Basic Configuration Commands
+
+```bash
+git --version
+```
+Displays the installed Git version.
+
+```bash
+git config --global user.name "Your Name"
+```
+Sets the username for Git commits.
+
+```bash
+git config --global user.email "your-email@example.com"
+```
+Sets the email address associated with commits.
+
+```bash
+git config --list
+```
+Displays the current Git configuration.
+
+**Note:** The global configuration applies to all repositories for the current user unless overridden by repository-specific settings.
+
+## 5. Git Repository
+
+A repository (repo) is a storage location where project files and their version history are maintained.
+
+Git repositories are of two types:
+
+- **Local Repository:** Stored on the user's computer.
+- **Remote Repository:** Hosted on an online platform such as GitHub.
+
+### Creating a Repository
+
+A new repository can be initialized using:
+
+```bash
+git init
 ```
 
-In this example:
+This command initializes Git tracking in the current directory and creates a hidden `.git` folder.
 
-- `10.0.0.0` represents the network address.
-- `/16` represents the network prefix length.
-- The prefix determines how many bits are reserved for the network portion.
+The `.git` directory stores the repository's configuration, objects and version history.
 
-### Common CIDR Examples
+### Checking Repository Status
 
-| CIDR Block | Number of IPv4 Addresses |
-|---|---:|
-| `10.0.0.0/16` | 65,536 |
-| `10.0.0.0/24` | 256 |
-| `10.0.0.0/25` | 128 |
-| `10.0.0.0/26` | 64 |
-
-For an IPv4 subnet, AWS reserves five IP addresses, so the number available for resources is lower than the total number of addresses.
-
-## 5. Understanding Subnets
-
-A subnet is a smaller range of IP addresses created within a VPC.
-
-Subnets help divide a network into separate sections and organize AWS resources based on their requirements.
-
-A subnet must belong to a single Availability Zone.
-
-### Types of Subnets
-
-**A. Public Subnet**
-
-A public subnet is a subnet whose associated route table has a route to an Internet Gateway.
-
-Characteristics:
-
-- Can support resources that need internet connectivity.
-- Commonly used for web servers and public-facing applications.
-- Resources need suitable public IP addressing and security rules for direct internet communication.
-
-**B. Private Subnet**
-
-A private subnet does not have a direct route to an Internet Gateway.
-
-Characteristics:
-
-- Used for resources that should not be directly accessible from the internet.
-- Commonly used for databases and backend applications.
-- Can use a NAT Gateway for outbound internet connectivity when required.
-
-### Public Subnet vs Private Subnet
-
-| Public Subnet | Private Subnet |
-|---|---|
-| Has a route to an Internet Gateway. | Does not have a direct route to an Internet Gateway. |
-| Can host internet-facing resources. | Commonly hosts internal resources. |
-| Can support direct internet communication with suitable IP and security settings. | Can use a NAT Gateway for outbound internet access. |
-| Suitable for public web servers. | Suitable for databases and backend services. |
-
-## 6. Internet Gateway (IGW)
-
-An Internet Gateway is a VPC component that allows communication between resources in a VPC and the public internet.
-
-It acts as a connection between the VPC and the internet.
-
-### Main Functions
-
-- Enables internet connectivity for eligible resources.
-- Supports communication between public IP addresses and the internet.
-- Performs network address translation for instances using public IPv4 addresses.
-- Can be attached to a VPC.
-
-**Important:** Attaching an Internet Gateway alone does not make a subnet public. The subnet's route table must also contain a route to the Internet Gateway.
-
-### Example Route
-
-```text
-Destination       Target
-10.0.0.0/16       local
-0.0.0.0/0         Internet Gateway
+```bash
+git status
 ```
 
-Here, `0.0.0.0/0` represents all IPv4 destinations outside the VPC's local network.
+Displays the current state of the working directory and staging area.
 
-## 7. NAT Gateway
+## 6. Basic Git Commands
 
-NAT stands for Network Address Translation.
+Git provides several commands to manage files and track project changes.
 
-A NAT Gateway allows resources in a private subnet to initiate connections to external networks, such as the internet, without allowing unsolicited inbound internet connections to those resources.
-
-### Features
-
-- Provides outbound internet connectivity to private subnet resources.
-- Prevents direct inbound internet connections initiated from outside.
-- Uses an Elastic IP address when configured as a public NAT Gateway.
-- Helps private resources download updates and access external services.
-
-### Internet Gateway vs NAT Gateway
-
-| Internet Gateway | NAT Gateway |
+| Command | Purpose |
 |---|---|
-| Connects a VPC to the internet. | Provides outbound internet access for private resources. |
-| Used by resources in public subnets. | Commonly used by resources in private subnets. |
-| Supports inbound and outbound internet communication when routing and security allow it. | Does not allow unsolicited inbound connections to private resources. |
+| `git init` | Creates a new Git repository. |
+| `git status` | Shows the current repository status. |
+| `git add filename` | Adds a specific file to the staging area. |
+| `git add .` | Stages all changes in the current directory. |
+| `git commit -m "message"` | Saves staged changes as a commit. |
+| `git log` | Displays commit history. |
+| `git diff` | Shows unstaged changes. |
+| `git clone URL` | Creates a local copy of a remote repository. |
+| `git branch` | Lists local branches. |
+| `git checkout branch-name` | Switches to another branch. |
+| `git push` | Uploads local commits to a remote repository. |
+| `git pull` | Fetches and integrates remote changes. |
 
-## 8. Route Tables
+## 7. Understanding the Git Workflow
 
-A route table is a collection of rules that determines how network traffic is directed from a subnet or gateway.
+Git follows a basic workflow when changes are made to a project.
 
-Each route contains:
+The workflow mainly consists of three areas:
 
-- **Destination:** The IP address range where traffic is intended to go.
-- **Target:** The next destination through which traffic should travel.
+### A. Working Directory
 
-Every subnet must be associated with a route table. If no explicit association is made, the main route table is used.
+This is the folder where project files are created, modified or deleted.
 
-### Types of Route Tables
+### B. Staging Area
 
-**1. Main Route Table**
+The staging area contains changes selected for the next commit.
 
-- Automatically created with a VPC.
-- Used by subnets without an explicit route table association.
-- Cannot be deleted.
+The `git add` command moves changes into this area.
 
-**2. Custom Route Table**
+### C. Local Repository
 
-- Created manually by the user.
-- Can be associated with specific subnets.
-- Provides greater control over network traffic.
+The local repository stores committed changes and maintains the project's history.
 
-### Example
+The `git commit` command records the staged changes.
 
-| Destination | Target |
-|---|---|
-| `10.0.0.0/16` | Local |
-| `0.0.0.0/0` | Internet Gateway |
+### Basic Workflow
 
-The local route allows communication within the VPC, while the second route directs other IPv4 traffic to the Internet Gateway.
-
-## 9. Security Groups
-
-A Security Group acts as a virtual firewall that controls inbound and outbound traffic for associated AWS resources.
-
-It is commonly used to control network access to EC2 instances.
-
-### Important Characteristics
-
-- Operates at the resource's network interface level.
-- Supports inbound and outbound rules.
-- Allows rules rather than explicit deny rules.
-- Is stateful, meaning response traffic is automatically allowed.
-- Can be associated with multiple resources.
-
-### Common Security Group Rules
-
-| Protocol | Port | Purpose |
-|---|---:|---|
-| SSH | 22 | Remote Linux server access. |
-| HTTP | 80 | Web traffic. |
-| HTTPS | 443 | Secure web traffic. |
-| RDP | 3389 | Remote Windows desktop access. |
-
-**Security Note:** Avoid allowing SSH or RDP access from `0.0.0.0/0` unless there is a specific requirement. Restrict access to trusted IP addresses whenever possible.
-
-## 10. Network Access Control Lists (NACLs)
-
-A Network Access Control List (NACL) is a security layer used to control traffic entering and leaving a subnet.
-
-It acts as a firewall at the subnet level.
-
-### Characteristics
-
-- Applies to an entire subnet.
-- Supports both Allow and Deny rules.
-- Is stateless, so inbound and outbound traffic must be permitted separately.
-- Uses numbered rules that are evaluated in ascending order.
-- Each subnet is associated with one NACL at a time.
-
-### Security Group vs Network ACL
-
-| Security Group | Network ACL |
-|---|---|
-| Operates at the resource/network interface level. | Operates at the subnet level. |
-| Supports allow rules only. | Supports allow and deny rules. |
-| Stateful. | Stateless. |
-| Return traffic is automatically allowed. | Return traffic must be explicitly allowed. |
-| Can be associated with multiple resources. | Can be associated with multiple subnets. |
-
-## 11. VPC Connectivity
-
-Amazon VPC provides different methods to connect networks and AWS resources.
-
-Some important connectivity options include:
-
-**1. VPC Peering**
-
-- Connects two VPCs privately.
-- Allows resources in connected VPCs to communicate using private IP addresses.
-- Does not require traffic to travel through the public internet.
-
-**2. AWS Site-to-Site VPN**
-
-- Establishes an encrypted connection between an on-premises network and an AWS VPC.
-- Uses VPN tunnels for secure communication.
-
-**3. AWS Transit Gateway**
-
-- Acts as a central connection point.
-- Connects multiple VPCs and on-premises networks.
-- Simplifies network management in larger AWS environments.
-
-## 12. Basic VPC Network Architecture
-
-A typical AWS network can contain both public and private subnets.
-
-Example architecture:
-
-```text
-                 Internet
-                    |
-                    |
-             Internet Gateway
-                    |
-                    |
-               AWS VPC
-                    |
-          ---------------------
-          |                   |
-          |                   |
-     Public Subnet       Private Subnet
-          |                   |
-          |                   |
-      EC2 Web Server      Database Server
-          |
-      NAT Gateway
-          |
-       Internet
+```bash
+git init
+git add .
+git commit -m "Initial commit"
 ```
 
-The diagram represents the major components of a VPC. In an actual architecture, a NAT Gateway is placed in a public subnet, and private subnet route tables direct outbound internet traffic through it.
+**Workflow Explanation:**
 
-## 13. Practical Implementation
+1. Create or modify files in the working directory.
+2. Use `git add` to select changes.
+3. Use `git commit` to save the changes.
+4. Continue making changes and create additional commits when required.
 
-The practical activities performed using the AWS Management Console will be documented in this section.
+## 8. Git Commits and History
+
+A commit is a saved snapshot of the staged changes in a Git repository.
+
+Each commit contains information such as:
+
+- Commit ID (hash).
+- Author information.
+- Date and time.
+- Commit message.
+- Reference to its parent commit.
+
+### Common Commit Commands
+
+```bash
+git commit -m "Add project files"
+```
+Creates a commit with a descriptive message.
+
+```bash
+git log
+```
+Displays detailed commit history.
+
+```bash
+git log --oneline
+```
+Displays commit history in a compact format.
+
+```bash
+git show
+```
+Displays information about a particular commit.
+
+Writing meaningful commit messages makes it easier to understand the changes made throughout a project.
+
+## 9. Branching in Git
+
+A branch is an independent line of development within a repository.
+
+Branches allow developers to work on new features or fix bugs without directly modifying the main development branch.
+
+### Advantages of Branching
+
+- Supports parallel development.
+- Keeps new features separate from existing code.
+- Makes experimentation safer.
+- Simplifies collaboration among developers.
+
+### Common Branch Commands
+
+```bash
+git branch
+```
+Displays the available local branches.
+
+```bash
+git branch feature
+```
+Creates a new branch named `feature`.
+
+```bash
+git switch feature
+```
+Switches to the specified branch.
+
+```bash
+git switch -c new-feature
+```
+Creates a new branch and switches to it.
+
+```bash
+git branch -d feature
+```
+Deletes a merged local branch.
+
+## 10. Merging Branches
+
+Merging is the process of combining changes from one branch into another.
+
+For example, after completing work on a feature branch, its changes can be merged into the main branch.
+
+### Basic Merge Process
+
+```bash
+git switch main
+git merge feature
+```
+
+**Explanation:**
+
+1. Switch to the branch that should receive the changes.
+2. Execute the merge command.
+3. Git combines the changes from the specified branch.
+4. Verify the merged files and commit history.
+
+### Merge Conflicts
+
+A merge conflict occurs when Git cannot automatically combine changes from different branches.
+
+This commonly happens when different branches modify the same part of a file.
+
+**Steps to Resolve a Merge Conflict:**
+
+1. Identify the files containing conflicts.
+2. Open the affected files.
+3. Review the conflicting changes.
+4. Edit the file to keep the intended content.
+5. Stage the resolved files using `git add`.
+6. Complete the merge by creating a commit if required.
+
+## 11. Working with Remote Repositories
+
+A remote repository is a version of the project hosted on an online platform such as GitHub.
+
+It allows developers to share code and synchronize changes between local and remote repositories.
+
+### Common Remote Commands
+
+**1. Adding a Remote Repository**
+
+```bash
+git remote add origin <repository-url>
+```
+
+Connects the local repository to a remote repository named `origin`.
+
+**2. Viewing Remote Connections**
+
+```bash
+git remote -v
+```
+
+Displays the configured remote repository URLs.
+
+**3. Pushing Changes**
+
+```bash
+git push origin main
+```
+
+Uploads local commits from the main branch to the remote repository.
+
+**4. Pulling Changes**
+
+```bash
+git pull origin main
+```
+
+Fetches changes from the remote main branch and integrates them into the current branch.
+
+**5. Fetching Changes**
+
+```bash
+git fetch origin
+```
+
+Downloads updates from the remote repository without automatically merging them into the current branch.
+
+## 12. Cloning a Repository
+
+Cloning is the process of creating a local copy of an existing remote repository.
+
+It downloads the project files and repository history to the local computer.
+
+### Command
+
+```bash
+git clone <repository-url>
+```
+
+### Benefits of Cloning
+
+- Provides access to existing project files.
+- Allows developers to work on a local copy.
+- Helps contribute to shared projects.
+- Maintains the repository's commit history.
+
+## 13. Git Ignore
+
+The `.gitignore` file specifies files and directories that Git should ignore.
+
+These files will not be included in Git's normal untracked-file listings or staged automatically.
+
+### Common Examples
+
+```gitignore
+# Environment files
+.env
+
+# Python cache
+__pycache__/
+
+# Log files
+*.log
+
+# Dependency folders
+node_modules/
+
+# Temporary files
+*.tmp
+```
+
+### Importance of .gitignore
+
+- Prevents unnecessary files from being tracked.
+- Keeps repositories organized.
+- Helps avoid uploading sensitive configuration files.
+- Reduces unwanted files in the repository.
+
+**Important:** Adding a file to `.gitignore` does not automatically stop tracking it if it has already been committed.
+
+## 14. Practical Implementation
+
+The practical activities performed during the Git Fundamentals session will be documented here.
 
 The following activities will be included:
 
-- Exploring the default VPC.
-- Creating a custom VPC.
-- Configuring IPv4 CIDR blocks.
-- Creating public and private subnets.
-- Creating and attaching an Internet Gateway.
-- Configuring route tables.
-- Exploring Security Groups.
-- Understanding Network ACLs.
-- Examining VPC network connectivity.
+- Installing and configuring Git.
+- Creating a local repository.
+- Initializing Git using `git init`.
+- Adding and committing files.
+- Viewing commit history.
+- Creating and switching branches.
+- Merging branches.
+- Connecting a local repository to GitHub.
+- Pushing changes to a remote repository.
 
-*Screenshots and step-by-step practical explanations will be added after completing the activities.*
+*Screenshots and practical explanations will be added after completing the activities.*
 
-## 14. Conclusion
+## 15. Conclusion
 
-Amazon VPC provides the networking foundation for deploying resources securely in AWS. It allows users to design isolated networks, manage IP address ranges, configure subnets and control communication between resources. Understanding gateways, route tables, Security Groups and Network ACLs is essential for building secure and well-organized cloud infrastructure.
+Git is an essential tool in software development because it helps maintain project history, manage changes and support collaboration. GitHub extends these capabilities by providing an online platform for hosting and sharing repositories. Understanding Git commands, commits, branches and remote repositories provides a strong foundation for working with collaborative development and DevSecOps workflows.
