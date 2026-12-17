@@ -3,303 +3,247 @@
 #### Internship: DevSecOps
 #### Organization: GIR Technologies
 
-# Day 8 – Spring Boot Application Deployment on EC2
+# Day 8 – Deploying a Spring Boot Application on AWS EC2
 
-## 1. Application Deployment
+## 1. Session Overview
 
-Application deployment is the process of making an application available on a server so that users can access it.
+This session focused on deploying a Java-based Spring Boot application on an AWS EC2 virtual machine.
 
-In this practical, a Java-based Spring Boot application is deployed on an AWS EC2 instance.
+The practical involved creating a cloud server, connecting to it through Git Bash, preparing the application environment, building the project with Maven and running the generated JAR file. Finally, the application was accessed and tested through a web browser.
 
-### Important Technologies
+## 2. Tools and Technologies
 
-| Technology | Description |
+| Technology | Purpose |
 |---|---|
-| Java | Programming language and runtime used by the application |
-| Spring Boot | Framework for developing Java applications |
-| Maven | Tool used to build projects and manage dependencies |
-| JAR | Package containing the application files |
-| EC2 | AWS service that provides virtual servers |
-| SSH | Used to connect securely to a remote server |
-| SCP | Used to transfer files securely |
-| Security Group | Controls network traffic to and from EC2 |
+| AWS EC2 | Provides the cloud environment to host the application |
+| Spring Boot | Framework used to develop the Java application |
+| Java | Runtime environment for executing the application |
+| Maven | Handles project dependencies and builds the application |
+| Git Bash | Provides terminal access to the EC2 instance |
+| Google Chrome | Used to access and test the deployed application |
 
-## 2. Spring Boot Deployment Workflow
+## 3. Deployment Procedure
 
-The deployment process involves the following steps:
+### Activity 1 – Creating an EC2 Instance
 
-1. Prepare the Spring Boot project.
-2. Build the project using Maven.
-3. Generate the executable JAR file.
-4. Launch an EC2 instance.
-5. Install a compatible Java runtime.
-6. Transfer the JAR file to EC2.
-7. Run the application.
-8. Access the application through a browser.
+The first step was to create a virtual machine that would host the Spring Boot application.
 
-## 3. Understanding Application Ports
+1. Logged in to the AWS Management Console.
+2. Opened the EC2 service.
+3. Selected the **Launch Instance** option.
+4. Provided a name for the instance and selected the required Amazon Machine Image.
+5. Chose the instance type as instructed during the session.
+6. Configured the key pair and network settings.
+7. Reviewed the selected configuration and launched the instance.
+8. Checked the EC2 dashboard to confirm that the instance was running.
 
-A port is a communication endpoint through which an application receives network requests.
+<img width="1303" height="557" alt="image" src="https://github.com/user-attachments/assets/faad21f2-d45d-48aa-9174-79f69ee24e10" />
 
-Spring Boot commonly uses port `8080` by default.
+#
 
-The port can be configured in `application.properties`:
+<img width="1292" height="547" alt="image" src="https://github.com/user-attachments/assets/958d743e-6426-4612-bc52-ee585d6a2b2a" />
 
-```properties
-server.port=8080
-```
+#
 
-The same port must be allowed in the EC2 security group's inbound rules to access the application externally.
+<img width="1288" height="523" alt="image" src="https://github.com/user-attachments/assets/33febf20-f010-4618-91e1-69540116622d" />
 
-## 4. Build the Spring Boot Application
 
-Open Git Bash or a terminal and navigate to the project directory:
+### Activity 2 – Establishing an SSH Connection
+
+After launching the instance, I connected to the remote EC2 server using Git Bash.
+
+1. Opened Git Bash on the local computer.
+2. Changed the directory to the location containing the EC2 `.pem` key file.
+3. Used the SSH command with the private key and public IP address.
+4. Accepted the host confirmation if prompted.
+5. Verified that the remote Ubuntu terminal was accessible.
+
+Example SSH command:
 
 ```bash
-cd path/to/spring-boot-demo
+ssh -i "aws.pem" ubuntu@<EC2-PUBLIC-IP>
 ```
 
-Check the installed versions:
+<img width="1298" height="560" alt="image" src="https://github.com/user-attachments/assets/70cfc1ba-e93a-4b13-87f0-b90aea9d43f6" />
+
+
+### Activity 3 – Opening the Application Directory
+
+Once connected to the EC2 instance, I accessed the directory containing the Spring Boot project.
 
 ```bash
-java -version
+cd workshop_app/
+```
+
+This allowed me to work with the application files stored on the server.
+
+<img width="712" height="633" alt="image" src="https://github.com/user-attachments/assets/775177bb-c947-44ba-8686-a899232a8d74" />
+
+
+### Activity 4 – Setting Up Maven
+
+Maven was required to build the Spring Boot project and manage its dependencies.
+
+The following activities were performed:
+
+1. Checked whether Maven was already available on the EC2 instance.
+2. Installed Maven in the server environment.
+3. Verified the installation by checking its version.
+
+Command used for verification:
+
+```bash
 mvn -version
 ```
 
-Build the application:
+The version information confirmed that Maven was available in the environment.
+
+<img width="1143" height="675" alt="image" src="https://github.com/user-attachments/assets/38346531-9cdf-4ccb-882b-be16a3582f43" />
+
+
+### Activity 5 – Building the Spring Boot Project
+
+After preparing the environment, I moved to the project directory and started the Maven build process.
+
+1. Opened the Spring Boot application project folder.
+2. Executed the Maven clean and package command.
+3. Maven processed the required dependencies.
+4. The project source files were compiled.
+5. Checked the terminal output to confirm that the build completed successfully.
+
+Command:
 
 ```bash
 mvn clean package
 ```
 
-If the project contains Maven Wrapper, use:
+The `BUILD SUCCESS` message indicated that the application was built without build errors.
+<img width="932" height="673" alt="image" src="https://github.com/user-attachments/assets/47b76805-b3af-404a-aab2-e3b53cc476a7" />
+
+### Activity 6 – Executing the Generated JAR File
+
+Maven generated the executable JAR file inside the project's `target` directory.
+
+The application was started using the following procedure:
+
+1. Navigated to the generated `target` directory.
+2. Located the `workshop-app.jar` file.
+3. Executed the JAR file using Java.
+4. Monitored the terminal for Spring Boot startup messages.
+5. Confirmed that the embedded Tomcat server had started.
+
+Commands:
 
 ```bash
-./mvnw clean package
+cd target
+java -jar workshop-app.jar
 ```
 
-**Command explanation:**
-- `clean` removes previous build files.
-- `package` compiles and packages the application.
+The application continued running in the terminal after successful startup.
 
-After successful execution, the JAR file will be generated inside the `target` folder.
+<img width="1137" height="675" alt="image" src="https://github.com/user-attachments/assets/7c96929a-d814-4cfb-9004-f08b0898aa28" />
 
-```bash
-ls -lh target/*.jar
-```
+### Activity 7 – Updating EC2 Security Group Rules
 
-## 5. Launch an EC2 Instance
+To make the running application accessible through a browser, the EC2 security group's inbound rules had to be configured.
 
-Follow these steps in the AWS Management Console:
+1. Returned to the AWS EC2 console.
+2. Opened the Security Groups section.
+3. Selected the security group attached to the running instance.
+4. Navigated to the **Inbound Rules** tab.
+5. Selected **Edit Inbound Rules**.
+6. Added a custom TCP rule for the application's configured port.
+7. Saved the changes.
 
-1. Open the EC2 dashboard.
-2. Select **Launch Instances**.
-3. Enter an instance name, such as `spring-boot-demo`.
-4. Select Ubuntu Server.
-5. Choose an appropriate instance type.
-6. Select or create a key pair.
-7. Configure the network settings.
-8. Launch the instance.
-9. Wait until the instance is running.
+This allowed incoming traffic through the selected application port. The source range should be restricted to the required users or network wherever possible.
 
-### Security Group Inbound Rules
+<img width="1301" height="671" alt="image" src="https://github.com/user-attachments/assets/ec6b4d3e-5179-4ec2-83e5-56c0ee73da94" />
 
-| Type | Port | Purpose |
-|---|---:|---|
-| SSH | 22 | Remote terminal access |
-| Custom TCP | 8080 | Access the Spring Boot application |
+#
 
-SSH access should preferably be restricted to your own IP address. The application port should be opened only to the required sources.
+<img width="1290" height="557" alt="image" src="https://github.com/user-attachments/assets/7d909b38-ba70-4c54-9a36-6c100cbd7e94" />
 
-## 6. Connect to EC2 Using SSH
+#
 
-SSH (Secure Shell) provides a secure connection to the remote EC2 server.
+<img width="1306" height="541" alt="image" src="https://github.com/user-attachments/assets/c36a671e-6621-42ea-a95d-02281f8a5f0c" />
 
-Open Git Bash and navigate to the folder containing your `.pem` file:
 
-```bash
-cd ~/Downloads
-```
+### Activity 8 – Opening the Deployed Application
 
-Change the key permissions:
+After configuring the inbound rule, I tested the application from the local browser.
 
-```bash
-chmod 400 aws.pem
-```
+1. Copied the public IPv4 address of the EC2 instance.
 
-Connect to the Ubuntu instance:
+#
 
-```bash
-ssh -i aws.pem ubuntu@<EC2-PUBLIC-IP>
-```
+<img width="1301" height="552" alt="image" src="https://github.com/user-attachments/assets/19f26865-600a-4ded-abc3-cdbbb5aa69bf" />
 
-Replace the placeholder with the public IPv4 address of your instance.
+#
 
-## 7. Install Java on EC2
+<img width="1297" height="546" alt="image" src="https://github.com/user-attachments/assets/b0998e6e-61c5-4e70-a028-31bd1ba449d1" />
 
-Java is required to execute the Spring Boot JAR file.
+3. Opened Google Chrome.
+4. Entered the public IP address along with the application's port.
+5. Checked whether the registration page loaded successfully.
 
-Update the package information:
-
-```bash
-sudo apt update
-```
-
-Check whether Java is installed:
-
-```bash
-java -version
-```
-
-If Java is not installed, install the required version. For example, for Java 17:
-
-```bash
-sudo apt install -y openjdk-17-jre
-```
-
-Verify the installation:
-
-```bash
-java -version
-```
-
-The installed Java version must be compatible with the application.
-
-## 8. Transfer the JAR File Using SCP
-
-SCP (Secure Copy Protocol) is used to securely transfer files from the local computer to the EC2 instance.
-
-Open a new Git Bash terminal on your local computer and execute:
-
-```bash
-scp -i aws.pem target/<application-name>.jar ubuntu@<EC2-PUBLIC-IP>:/home/ubuntu/
-```
-
-This transfers the generated JAR file to the EC2 user's home directory.
-
-To verify the transferred file, run the following command on EC2:
-
-```bash
-ls -lh ~/*.jar
-```
-
-## 9. Run the Spring Boot Application
-
-Execute the JAR file on the EC2 instance:
-
-```bash
-java -jar ~/<application-name>.jar
-```
-
-The terminal displays the application startup messages.
-
-Once the application starts successfully, it listens on the configured port.
-
-### Running the Application in the Background
-
-For a temporary demonstration, use:
-
-```bash
-nohup java -jar ~/<application-name>.jar > app.log 2>&1 &
-```
-
-To view the logs:
-
-```bash
-tail -f app.log
-```
-
-To check the running Java process:
-
-```bash
-ps -ef | grep '[j]ava'
-```
-
-## 10. Test the Deployed Application
-
-Open a browser on your local computer and enter:
+Address format:
 
 ```text
-http://<EC2-PUBLIC-IP>:8080/
+http://<EC2-PUBLIC-IP>:<PORT>
 ```
 
-Replace the IP address and port with the actual values used by your application.
+The Spring Boot registration application was accessible through the browser.
 
-If deployment is successful, the browser displays the response returned by the Spring Boot application.
+<img width="1266" height="647" alt="image" src="https://github.com/user-attachments/assets/313b7065-8ac1-4da4-a46e-b94b3c004e1c" />
 
-### Common Issues During Deployment
 
-| Problem | Possible Check |
+### Activity 9 – Verifying the Course Registration Functionality
+
+The final activity involved testing the application after deployment.
+
+1. Opened the registration page in Chrome.
+2. Entered the required course registration information.
+3. Submitted the registration form.
+4. Checked the EC2 terminal where the Spring Boot application was running.
+5. Observed the registration message printed in the terminal.
+6. Confirmed that the application received and processed the submitted request.
+
+This test demonstrated that the deployed application was accessible and responding to user input.
+
+<img width="1317" height="645" alt="image" src="https://github.com/user-attachments/assets/879cd810-2f6c-4885-bcc8-ccde603cab15" />
+
+#
+
+<img width="1306" height="228" alt="image" src="https://github.com/user-attachments/assets/c128ab70-70cf-43ef-9d8c-bd287ea3229e" />
+
+
+## 4. Commands Used During the Session
+
+| Command | Description |
 |---|---|
-| SSH connection failure | Check the key file, IP address and security group |
-| Java not found | Verify Java installation |
-| JAR file not found | Check the file location and filename |
-| Application fails to start | Check Java compatibility and application logs |
-| Browser cannot access application | Check the application port and inbound rules |
+| `cd workshop_app/` | Opens the application directory |
+| `mvn -version` | Displays the installed Maven version |
+| `mvn clean package` | Cleans and builds the project |
+| `cd target` | Opens the generated build directory |
+| `java -jar workshop-app.jar` | Executes the Spring Boot application |
+| `ssh -i "aws.pem" ubuntu@<EC2-PUBLIC-IP>` | Connects to the EC2 instance |
 
-Useful troubleshooting commands:
+## 5. Session Outcomes
 
-```bash
-java -version
-ps -ef | grep '[j]ava'
-sudo ss -lntp
-```
+By completing the practical activities, I gained experience in:
 
-## 11. Practical Implementation
+- Creating and managing an AWS EC2 instance.
+- Establishing a remote connection using SSH.
+- Working with application files on a cloud server.
+- Installing and verifying Maven.
+- Building a Spring Boot project and generating its JAR file.
+- Running a Java application using the JAR file.
+- Configuring inbound network access through an EC2 Security Group.
+- Accessing the deployed application using a browser.
+- Testing the course registration functionality and observing server-side output.
 
-### Step 1: Launch an EC2 Instance
+## Conclusion
 
-- Opened the AWS EC2 dashboard.
-- Selected an appropriate Ubuntu instance.
-- Configured the required security group rules.
+The Day 8 practical demonstrated the process of deploying a Spring Boot application on an AWS EC2 instance. Starting from EC2 configuration and SSH access, I worked through Maven setup, project compilation and application execution. I also configured the required inbound network rule and tested the registration functionality through Chrome.
 
-### Step 2: Establish SSH Connection
-
-- Opened Git Bash.
-- Changed the permissions of the `.pem` key file.
-- Connected to the EC2 instance using SSH.
-
-### Step 3: Configure Java
-
-- Updated the Ubuntu package information.
-- Checked the installed Java version.
-- Installed the required Java runtime.
-
-### Step 4: Build and Transfer the Application
-
-- Built the Spring Boot project using Maven.
-- Generated the executable JAR file.
-- Transferred the JAR file to EC2 using SCP.
-- Verified the transferred file.
-
-### Step 5: Execute the Application
-
-- Ran the JAR file using the `java -jar` command.
-- Checked the startup messages in the terminal.
-- Verified that the application was running.
-
-### Step 6: Test the Application
-
-- Opened the EC2 public IP address with the application port.
-- Checked the application response in the browser.
-- Verified the deployment.
-
-## 12. Important Commands
-
-| Command | Purpose |
-|---|---|
-| `java -version` | Checks Java version |
-| `mvn -version` | Checks Maven version |
-| `mvn clean package` | Builds the application |
-| `ls -lh target/*.jar` | Lists generated JAR files |
-| `chmod 400 aws.pem` | Changes key permissions |
-| `ssh -i aws.pem ubuntu@IP` | Connects to EC2 |
-| `scp -i aws.pem file.jar ubuntu@IP:/home/ubuntu/` | Transfers the JAR |
-| `java -jar application.jar` | Runs the application |
-| `tail -f app.log` | Displays application logs |
-
-## 13. Conclusion
-
-In this session, I understood the process of deploying a Spring Boot application on an AWS EC2 instance. I learned how to build an application using Maven, generate an executable JAR file, configure an EC2 environment and install a compatible Java runtime.
-
-I also practised connecting to the server using SSH, transferring application files through SCP and executing the application on EC2. Finally, I tested the deployed application through a browser and understood the importance of security group rules and application ports.
+This session provided practical exposure to running a Java web application in a cloud environment and understanding the basic steps involved in application deployment.
