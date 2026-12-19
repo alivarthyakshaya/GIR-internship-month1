@@ -3,548 +3,317 @@
 #### Internship: DevSecOps
 #### Organization: GIR Technologies
 
-# Day 10 – Introduction to Docker and Container Management
+# Day 10 – Working with Docker Images and Containers
 
-## 1. Overview
+## Session Overview
 
-Docker is a platform that helps developers package and execute applications inside containers. It provides a consistent environment for running software across different systems.
+This session introduced Docker and its role in application deployment. The practical focused on understanding Docker components, creating images, launching containers, and accessing a web application through port mapping.
 
-During this session, I explored the fundamentals of containerization, Docker architecture, images and containers. I also practised Docker commands to download images, create containers, access applications through mapped ports and manage container operations.
+The session also demonstrated how to stop containers, remove images, rebuild images, and verify application availability.
 
-## 2. Concepts Covered
+## 1. Fundamentals of Docker
 
-- Basics of containerization.
-- Docker platform and its uses.
-- Docker Engine and its components.
-- Docker client-server architecture.
-- Docker images and containers.
-- Difference between containers and virtual machines.
-- Running containers using `docker run`.
-- Port forwarding and container lifecycle management.
+Docker is an open-source containerization platform that allows developers to package and execute applications in isolated environments.
 
-## 3. Understanding Containerization
+It combines application code, dependencies, libraries, and configuration into a portable unit. This makes it easier to run an application across different systems without repeatedly configuring the environment.
 
-Containerization is a method of running applications in separate, isolated environments called containers.
+### Why Docker is useful
 
-A container includes the application and the required files, libraries and configuration needed for execution. It shares the host operating system's kernel instead of requiring a complete operating system for every application.
+- Provides consistent application environments.
+- Reduces differences between development and deployment systems.
+- Makes applications easier to package and distribute.
+- Supports lightweight application deployment.
+- Allows multiple applications to run in isolated containers.
 
-**Benefits of containerization:**
+## 2. Understanding Docker Architecture
 
-1. **Isolation:** Applications operate in separate environments.
-2. **Portability:** Containers can run on different compatible systems.
-3. **Resource efficiency:** Containers generally require fewer resources than full virtual machines.
-4. **Consistency:** Helps maintain similar application environments during development and deployment.
-5. **Faster execution:** Containers can usually be started quickly.
+Docker uses different components to process user commands and manage containers.
 
-## 4. Docker Platform
+### Main components
 
-Docker provides tools for creating, managing and distributing containers.
+**Docker Client**
 
-It helps developers package applications and their dependencies into images, which can then be used to create containers.
+The client is the interface through which users interact with Docker. Commands such as `docker run` and `docker build` are entered through the client.
 
-### Where Docker is useful
+**Docker Daemon**
 
-- Deploying web applications.
-- Running databases and other services.
-- Creating development and testing environments.
-- Supporting continuous integration and deployment workflows.
-- Running multiple isolated applications on the same host.
+The daemon runs in the background and manages Docker images, containers, networks, and other resources.
 
-## 5. Docker Components and Tools
+**Docker REST API**
 
-Docker includes several components that work together.
+The API provides a communication interface between the Docker client and daemon.
 
-| Component | Function |
+## 3. Images and Containers
+
+Docker images and containers are closely related, but they serve different purposes.
+
+### Docker Image
+
+An image is a packaged template containing the files and requirements needed to run an application. It is used as the foundation for creating containers.
+
+### Docker Container
+
+A container is an instance created from an image. It provides an isolated runtime environment in which the application executes.
+
+### Comparison
+
+| Docker Image | Docker Container |
 |---|---|
-| Docker CLI | Accepts commands from the user |
-| Docker Engine | Provides the core container management functionality |
-| Docker Daemon | Handles container and image operations |
-| Docker Desktop | Provides a graphical environment for managing Docker |
-| Docker Hub | Hosts and distributes container images |
-| Docker Compose | Manages applications containing multiple services |
-| Dockerfile | Defines instructions for creating an image |
+| Acts as a template for an application. | Acts as an instance of an image. |
+| Contains application files and dependencies. | Executes the application. |
+| Used to create containers. | Created and started using Docker commands. |
+| Can be reused to create multiple containers. | Has its own runtime state. |
 
-### Docker Engine
+## 4. Docker Run and Port Mapping
 
-Docker Engine is responsible for building and running containers.
+### Running a container
 
-Its major components include:
+The `docker run` command creates and starts a container from a specified image.
 
-- **Docker Client:** Sends commands to the Docker Engine.
-- **Docker Daemon (`dockerd`):** Manages images, containers, networks and volumes.
-- **Docker API:** Provides communication between the client and daemon.
-- **Container Runtime:** Works with lower-level components to start and manage containers.
-
-## 6. Working of Docker Architecture
-
-Docker uses a client-server model to process user commands.
-
-```text
-        User
-          |
-      Docker CLI
-          |
-      Docker API
-          |
-     Docker Daemon
-          |
-      Containerd
-          |
-       Runtime
-          |
-      Containers
-
-     Image Registry
-          |
-    Image Download
-```
-
-### Execution flow
-
-1. The user enters a Docker command in the terminal.
-2. The Docker client forwards the request to the daemon.
-3. The daemon checks for the required image.
-4. If the image is unavailable locally, Docker downloads it from a registry.
-5. A container is created using the selected image.
-6. The container starts executing the application.
-
-## 7. Docker Images
-
-A Docker image is a template used to create containers. It contains the application files and the environment required to execute the application.
-
-Images can be downloaded from Docker Hub or created using a Dockerfile.
-
-Examples of commonly used images:
-
-| Image | Purpose |
-|---|---|
-| `ubuntu` | Linux-based environment |
-| `nginx` | Web server |
-| `mysql` | Database server |
-| `redis` | In-memory data store |
-
-Command to download an image:
-
-```bash
-docker pull nginx
-```
-
-This command downloads the Nginx image from the configured image registry.
-
-## 8. Docker Containers
-
-A container is an executable instance created from a Docker image.
-
-The image acts as a template, while the container provides the environment in which the application runs.
-
-### Comparison: Image and Container
-
-| Image | Container |
-|---|---|
-| Acts as a template | Acts as a running or stopped instance |
-| Contains application files and configuration | Executes the application |
-| Used to create containers | Created from an image |
-| Can be shared through registries | Has its own lifecycle |
-
-Multiple containers can be created from the same image.
-
-## 9. Docker Containers vs Virtual Machines
-
-Both technologies provide isolation, but their architectures are different.
-
-**Virtual Machine structure**
-
-```text
-       Hardware
-          |
-       Host OS
-          |
-      Hypervisor
-          |
-    ----------------
-    |              |
-  Guest OS       Guest OS
-    |              |
-  App + Libs     App + Libs
-```
-
-**Container structure**
-
-```text
-       Hardware
-          |
-       Host OS
-          |
-    Docker Engine
-          |
-    ---------------
-    |             |
- Container 1   Container 2
-    |             |
-   App           App
-```
-
-| Containers | Virtual Machines |
-|---|---|
-| Share the host OS kernel | Run a separate guest OS |
-| Generally lightweight | Generally require more resources |
-| Usually start faster | Usually take longer to start |
-| Package applications and dependencies | Include a complete guest OS |
-| Suitable for portable application deployment | Suitable when a separate OS environment is required |
-
-## 10. Running Containers with Docker Run
-
-The `docker run` command is used to create and start a container from an image.
-
-General syntax:
-
-```bash
-docker run [OPTIONS] IMAGE
-```
-
-Example:
+For example:
 
 ```bash
 docker run hello-world
 ```
 
-When this command is executed:
+If the image is not available locally, Docker attempts to download it before running the container.
 
-1. Docker searches for the image locally.
-2. Downloads it if it is not available.
-3. Creates a container from the image.
-4. Executes the configured program.
-5. Displays the output in the terminal.
+### Connecting container ports to host ports
 
-The `hello-world` container normally exits after displaying its confirmation message.
+An application running inside a container may not be directly accessible from the host machine. Port mapping allows external requests to reach the application.
 
-## 11. Frequently Used Docker Commands
-
-### Checking Docker
+**General syntax:**
 
 ```bash
-docker --version
-docker version
-docker info
+docker run -p HOST_PORT:CONTAINER_PORT IMAGE_NAME
 ```
 
-These commands display the installed Docker version and information about the Docker environment.
+The `-p` option connects the specified host port to the application port inside the container.
 
-### Downloading an image
+## 5. Practical Exercise – Building and Running a Docker Application
+
+The practical involved working with the `workshop-app` project and deploying its Docker image as a container.
+
+<img width="1330" height="686" alt="image" src="https://github.com/user-attachments/assets/eff677dc-e9a3-4219-96c9-7c3d2603059d" />
+
+#
+
+<img width="1338" height="642" alt="image" src="https://github.com/user-attachments/assets/801cfcca-e76c-4b38-b0cc-36aed3384b94" />
+
+
+### Step 1: Inspect the Dockerfile and verify Docker
+
+The Dockerfile was displayed to check the instructions used for building the application image.
+
+The `hello-world` image was also executed to verify that Docker was functioning correctly.
 
 ```bash
-docker pull nginx
-```
-
-Downloads the Nginx image.
-
-### Viewing available images
-
-```bash
-docker images
-```
-
-Displays the images currently stored on the local system.
-
-### Creating and running a container
-
-```bash
+cat Dockerfile
 docker run hello-world
 ```
 
-Creates and executes a simple test container.
+<img width="873" height="1107" alt="Screenshot 2026-12-18 115400" src="https://github.com/user-attachments/assets/bf14b30e-46e9-484b-94d2-03d10f0dd5d0" />
 
-### Running a container in the background
 
-```bash
-docker run -d nginx
-```
+### Step 2: Generate the application image
 
-The `-d` option starts the container in detached mode.
-
-### Assigning a container name
+The Docker image was created using the project files in the current directory.
 
 ```bash
-docker run -d --name my-nginx nginx
+docker build -t workshop-app:version1 .
 ```
 
-Creates a container with the name `my-nginx`.
+**Command explanation:**
 
-### Listing active containers
+- `docker build` starts the image creation process.
+- `-t` assigns a name and version tag.
+- `workshop-app` is the image name.
+- `version1` identifies the image version.
+- `.` specifies the current directory as the build context.
+
+<img width="1341" height="577" alt="Screenshot 2026-12-18 115422" src="https://github.com/user-attachments/assets/a1f96a96-22a8-4bfe-9c3a-2e14fd154481" />
+
+
+### Step 3: Start a container from the image
+
+After building the image, the `docker run` command was used to start a container.
+
+```bash
+docker run workshop-app:version1
+```
+
+This starts the application using the specified image.
+
+<img width="1278" height="440" alt="Screenshot 2026-12-18 114457" src="https://github.com/user-attachments/assets/4edc0713-9d0c-4454-aa09-a555e66d6d58" />
+
+
+### Step 4: Stop the container and remove the image
+
+The running containers were checked before stopping the required container.
 
 ```bash
 docker ps
 ```
 
-Displays containers that are currently running.
+Stop the container using its ID:
 
-### Listing all containers
+```bash
+docker stop <container_id>
+```
+
+The image was then removed:
+
+```bash
+docker rmi workshop-app:version1
+```
+
+To check the available containers and images:
 
 ```bash
 docker ps -a
+docker images
 ```
 
-Displays both running and stopped containers.
+These commands help verify the container status and the locally available images.
 
-### Checking container output
+### Step 5: Build the image again
+
+The image was created again using the same name and tag.
 
 ```bash
-docker logs my-nginx
+docker build -t workshop-app:version1 .
 ```
 
-Displays the logs generated by the specified container.
-
-### Accessing a running container
-
-```bash
-docker exec -it my-nginx sh
-```
-
-Opens an interactive shell inside the container.
-
-Use `exit` to return to the host terminal.
-
-## 12. Port Mapping in Docker
-
-Applications running inside containers may listen on specific ports. Port mapping connects a port on the host system to a port inside the container.
-
-General syntax:
-
-```bash
-docker run -d -p HOST_PORT:CONTAINER_PORT IMAGE
-```
-
-Example:
-
-```bash
-docker run -d --name web-app -p 8080:80 nginx
-```
-
-In this example:
-
-- `8080` represents the host port.
-- `80` represents the container port.
-- `-p` enables port mapping.
-- `nginx` specifies the image.
-
-After starting the container, open the following address in the browser:
-
-```text
-http://localhost:8080
-```
-
-The request received on host port 8080 is forwarded to port 80 inside the container.
-
-## 13. Managing the Container Lifecycle
-
-Docker provides commands to control containers during different stages of execution.
-
-| Command | Description |
-|---|---|
-| `docker run` | Creates and starts a container |
-| `docker create` | Creates a container without starting it |
-| `docker start` | Starts an existing container |
-| `docker stop` | Stops a running container |
-| `docker restart` | Restarts a container |
-| `docker pause` | Temporarily suspends container processes |
-| `docker unpause` | Resumes suspended processes |
-| `docker kill` | Sends a termination signal to the container's main process |
-| `docker rm` | Removes a stopped container |
-
-A container may be running, stopped or exited. An exited container remains available in Docker's container list until it is removed.
-
-## 14. Practical Implementation
-
-The practical session involved using Docker commands to download an image, create a container and access a web server through a browser.
-
-### Step 1 – Connect to the EC2 Instance
-
-- Opened the AWS Management Console.
-- Accessed the EC2 service.
-- Selected the required running instance.
-- Connected to the Linux environment through the terminal.
-
-<img width="1910" height="1012" alt="Screenshot 2026-12-18 114103" src="https://github.com/user-attachments/assets/5f0a72d0-32d4-4ca8-b1d7-a29e5b2eecf0" />
-
-#
-
-<img width="1901" height="958" alt="Screenshot 2026-12-18 114113" src="https://github.com/user-attachments/assets/c7ff5f6f-c6f1-4c1f-970d-8963ec1a4ede" />
-
-
-
-### Step 2 – Check Docker Availability
-
-Executed the following commands:
-
-```bash
-docker --version
-docker info
-```
-
-- Checked the installed Docker version.
-- Viewed information about the Docker Engine.
-- Confirmed that the Docker environment was available.
-
-<img width="1278" height="440" alt="Screenshot 2026-12-18 114457" src="https://github.com/user-attachments/assets/c1aba983-ecff-48a3-ad4c-16d460def1a2" />
-
-
-### Step 3 – Download the Nginx Image
-
-```bash
-docker pull nginx
-```
-
-- Requested the Nginx image from the registry.
-- Docker downloaded the required image layers.
-- Waited for the download to complete.
-
-<img width="1278" height="440" alt="Screenshot 2026-12-18 114457" src="https://github.com/user-attachments/assets/7db5aef0-9a5a-4931-83d0-df4fdb0bf829" />
-
-
-### Step 4 – Verify the Downloaded Image
+Verify the image:
 
 ```bash
 docker images
 ```
 
-- Displayed the locally available Docker images.
-- Located the downloaded Nginx image.
-- Checked its repository name, tag and size.
+This displays the newly available image in the local Docker image list.
 
-<img width="715" height="185" alt="Screenshot 2026-12-18 115450" src="https://github.com/user-attachments/assets/16fa08e8-5a1d-4462-af23-69b499e1c2ed" />
+<img width="715" height="185" alt="Screenshot 2026-12-18 115450" src="https://github.com/user-attachments/assets/aaa94095-1ea0-4b88-8a51-7ff0074b33de" />
 
+### Step 6: Launch a named container with port mapping
 
-### Step 5 – Check the Container Status
+The application was started in detached mode and assigned the container name `workshop`.
 
 ```bash
-docker ps
+docker run --name workshop -p <host_port>:<container_port> -d workshop-app:version1
 ```
 
-- Displayed the active containers.
-- Checked whether the Nginx container was running.
-- Verified the port mapping information.
+**Explanation of the options:**
+
+| Option | Description |
+|---|---|
+| `--name workshop` | Assigns a name to the container. |
+| `-p` | Maps the host port to the container port. |
+| `-d` | Runs the container in the background. |
+| `workshop-app:version1` | Specifies the image used to create the container. |
+
+The actual host and container port values should be the ones configured for the application during the practical.
+
+<img width="1912" height="522" alt="Screenshot 2026-12-18 115501" src="https://github.com/user-attachments/assets/f7e5ff52-9c10-460b-a129-3193fc826c85" />
 
 
-### Step 6 – Open the Web Server
 
-Opened Google Chrome and entered:
+### Step 7: Verify the application in a browser
 
-```text
-http://localhost:8081
-```
+After starting the container, the mapped host port was used to open the workshop registration application in a browser.
 
-The Nginx welcome page was displayed when the container and port mapping were working correctly.
+The registration portal appeared successfully, indicating that the application was accessible while the container was running.
 
-<img width="1877" height="982" alt="Screenshot 2026-12-18 115511" src="https://github.com/user-attachments/assets/48452bb6-a469-4132-be2e-72d0550f3e32" />
+<img width="1335" height="685" alt="image" src="https://github.com/user-attachments/assets/46174330-e8f8-44e2-bc21-77a1c09ab27f" />
 
 #
 
-<img width="1866" height="1010" alt="Screenshot 2026-12-18 115804" src="https://github.com/user-attachments/assets/3b90f8c2-43eb-4e34-a6f2-e54ad4cf972b" />
+<img width="1866" height="1010" alt="Screenshot 2026-12-18 115804" src="https://github.com/user-attachments/assets/09f0a85d-069e-4b8e-8841-2cbf861dacbd" />
 
 
-### Step 7 – Enter the Container Environment
+# 
 
-```bash
-docker exec -it my-nginx sh
-```
+<img width="1897" height="1061" alt="Screenshot 2026-12-18 121937" src="https://github.com/user-attachments/assets/73a7c457-b9de-4265-ba37-a59fe25083ea" />
 
-- Opened an interactive shell inside the running container.
-- Accessed the container environment.
-- Used `exit` to return to the original terminal.
 
-**Screenshot:**
-<!-- Add your container terminal screenshot here -->
+### Step 8: Stop the application container
 
-### Step 8 – Stop the Container
+After checking the application, the container was stopped using its assigned name.
 
 ```bash
-docker stop my-nginx
+docker stop workshop
 ```
 
-- Stopped the running Nginx container.
-- Checked that the container was no longer active.
+This stops the running container and makes the application unavailable through that container.
 
-**Screenshot:**
-<!-- Add your container stop screenshot here -->
+<img width="1861" height="265" alt="Screenshot 2026-12-18 122046" src="https://github.com/user-attachments/assets/4cf25072-0255-4571-8791-efe13c331178" />
 
-### Step 9 – Start the Existing Container
+### Step 9: Confirm that the application is no longer available
 
-```bash
-docker start my-nginx
-```
+The browser was refreshed after stopping the container.
 
-- Started the previously stopped container.
-- Reused the existing container instead of creating another one.
+The registration portal was no longer accessible through the mapped port. This demonstrated the relationship between the container's running state and application availability.
 
-**Screenshot:**
-<!-- Add your container start screenshot here -->
+<img width="1906" height="1012" alt="Screenshot 2026-12-18 122055" src="https://github.com/user-attachments/assets/bb8b4421-7702-4f1e-a007-ecdf88c39fac" />
 
-### Step 10 – Restart the Container
 
-```bash
-docker restart my-nginx
-```
+## 6. Important Docker Commands
 
-This command stopped and started the existing container again.
+The following commands were used during the practical:
 
-**Screenshot:**
-<!-- Add your container restart screenshot here -->
-
-### Step 11 – Remove the Container
-
-```bash
-docker stop my-nginx
-docker rm my-nginx
-```
-
-- Stopped the container before removing it.
-- Removed the container from Docker.
-- Confirmed that it was no longer available as an existing container.
-
-**Screenshot:**
-<!-- Add your container removal screenshot here -->
-
-### Step 12 – Remove the Downloaded Image
-
-```bash
-docker rmi nginx
-```
-
-- Removed the local Nginx image when it was no longer required.
-- Completed the cleanup of the practical environment.
-
-**Screenshot:**
-<!-- Add your image removal screenshot here -->
-
-## 15. Common Issues During Docker Execution
-
-| Issue | Possible Solution |
+| Command | Purpose |
 |---|---|
-| Docker daemon is unavailable | Start Docker Engine or Docker Desktop |
-| Port is already in use | Select another available host port |
-| Image cannot be downloaded | Check the image name and network connection |
-| Container exits unexpectedly | Inspect the container status and logs |
-| Docker command is not recognized | Check the installation and system PATH |
+| `cat Dockerfile` | Displays Dockerfile contents. |
+| `docker run hello-world` | Verifies Docker functionality. |
+| `docker build -t workshop-app:version1 .` | Builds a Docker image. |
+| `docker run workshop-app:version1` | Starts a container from the image. |
+| `docker ps` | Displays running containers. |
+| `docker stop CONTAINER_ID` | Stops a container. |
+| `docker rmi workshop-app:version1` | Removes the specified image. |
+| `docker ps -a` | Displays all containers. |
+| `docker images` | Lists available images. |
 
-## 16. Summary
+## 7. Practical Workflow Summary
 
-During this session, I explored the fundamentals of Docker and container-based application execution.
+The following sequence represents the main image and container operations demonstrated during the session.
 
-The main concepts covered included:
+```bash
+# Inspect Dockerfile
+cat Dockerfile
 
-- Containerization and its advantages.
-- Docker tools and architecture.
-- Docker Engine and its components.
-- Images and containers.
-- Differences between Docker containers and virtual machines.
-- Downloading images from a registry.
-- Creating and managing containers.
-- Mapping host ports to container ports.
-- Monitoring container logs and status.
-- Starting, stopping and removing containers.
+# Verify Docker installation
+docker run hello-world
 
-## Conclusion
+# Build the application image
+docker build -t workshop-app:version1 .
 
-The Day 10 session introduced me to Docker and the basic concepts of containerization. I understood how Docker images are used to create containers and how the Docker Engine manages their execution. Through practical commands, I downloaded an Nginx image, launched a container, accessed the web server through a browser and performed different container management operations.
+# Run the image
+docker run workshop-app:version1
 
-This session helped me understand how Docker provides a convenient way to package, run and manage applications in isolated environments.
+# Check running containers
+docker ps
+
+# Stop the container
+docker stop <container_id>
+
+# Remove the image
+docker rmi workshop-app:version1
+
+# Check container and image lists
+docker ps -a
+docker images
+
+# Build the image again
+docker build -t workshop-app:version1 .
+
+# Run a named container with port mapping
+docker run --name workshop -p <host_port>:<container_port> -d workshop-app:version1
+
+# Stop the named container
+docker stop workshop
+```
+
+## 8. Conclusion
+
+This session provided an introduction to Docker and its use in application deployment. I explored Docker architecture, understood the differences between images and containers, and practised building and running an application image.
+
+The practical also covered container lifecycle management, image removal, port mapping, and browser-based application verification. Observing the application become unavailable after stopping its container helped demonstrate how Docker controls the execution of deployed applications.
