@@ -27,6 +27,13 @@ The practical used a Java Spring Boot application image named `workshop-app:v2`,
 
 The practical used an Ubuntu-based AWS EC2 instance to execute Docker commands.
 
+<img width="1877" height="982" alt="Screenshot 2026-12-18 115511" src="https://github.com/user-attachments/assets/0eed3cf4-1614-4fcb-b114-a99257695e45" />
+
+#
+
+<img width="1338" height="642" alt="Screenshot 2026-12-19 092431" src="https://github.com/user-attachments/assets/99aa2359-dabf-4952-a098-64141f4f7f52" />
+
+
 ### Step 1: Open the local terminal
 
 Move to the directory where the EC2 private key is stored.
@@ -48,6 +55,7 @@ This command restricts access to the private key file.
 ```bash
 ssh -i "Aws.pem" ubuntu@YOUR_EC2_PUBLIC_DNS
 ```
+<img width="1115" height="752" alt="1" src="https://github.com/user-attachments/assets/f21fa666-75cf-44d5-8fc8-498ea9955f54" />
 
 Replace `YOUR_EC2_PUBLIC_DNS` with the Public DNS address displayed in your EC2 console.
 
@@ -92,6 +100,9 @@ workshop-app:v2
 ```
 
 These images were generated during the earlier Docker deployment exercise.
+
+<img width="1661" height="790" alt="3" src="https://github.com/user-attachments/assets/19734bbd-c574-4855-ba44-373c0fcede84" />
+
 
 ## 3. Docker Image Naming and Versioning
 
