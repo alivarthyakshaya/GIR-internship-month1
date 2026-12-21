@@ -63,7 +63,24 @@ Two route tables were used in this practical:
 
 Opened the AWS VPC console and created a new Virtual Private Cloud. This VPC served as the network environment for configuring the public and private subnets.
 
-**Screenshot:** VPC creation.
+<img width="1182" height="962" alt="1" src="https://github.com/user-attachments/assets/6ab71b32-529d-4df3-b14e-8aad54ae9e53" />
+
+#
+
+<img width="1897" height="841" alt="2" src="https://github.com/user-attachments/assets/576f0415-f060-4837-97c3-ee8249e6a1ab" />
+
+#
+
+<img width="1912" height="836" alt="3" src="https://github.com/user-attachments/assets/6a0f6047-916b-4522-8942-38754a6988c0" />
+
+#
+
+<img width="1837" height="917" alt="4" src="https://github.com/user-attachments/assets/88f5b518-c1cf-4832-9061-95f0f4ed03d8" />
+
+#
+
+<img width="1577" height="367" alt="5" src="https://github.com/user-attachments/assets/187497dc-f948-4034-a627-e2af0b51265f" />
+
 
 ### Step 2: Setting Up an Internet Gateway
 
@@ -71,13 +88,15 @@ Navigated to the Internet Gateways section in the VPC console and created a new 
 
 This component was required to establish communication between the VPC and the public internet.
 
-**Screenshot:** Internet Gateway creation.
+<img width="1916" height="842" alt="Screenshot 2026-12-21 135055" src="https://github.com/user-attachments/assets/e1690264-9e3a-474b-8560-5078f581f572" />
+
 
 ### Step 3: Connecting the Internet Gateway to the VPC
 
 Selected the newly created Internet Gateway and attached it to the VPC. This established the gateway connection required for public subnet internet access.
 
-**Screenshot:** Internet Gateway attachment.
+<img width="1912" height="668" alt="Screenshot 2026-12-21 135123" src="https://github.com/user-attachments/assets/ecff3e8c-03f9-4651-a687-c821e4929b46" />
+
 
 ### Step 4: Adding a Public Subnet
 
@@ -85,7 +104,8 @@ Created a subnet within the VPC to accommodate resources that require direct int
 
 This subnet was designated as the public subnet.
 
-**Screenshot:** Public subnet configuration.
+<img width="1677" height="918" alt="Screenshot 2026-12-21 135344" src="https://github.com/user-attachments/assets/e9d61aac-8d67-438e-bc11-b807373b46ff" />
+
 
 ### Step 5: Adding a Private Subnet
 
@@ -93,7 +113,8 @@ Created another subnet in the same VPC for resources that should not have direct
 
 This subnet was designated as the private subnet.
 
-**Screenshot:** Private subnet configuration.
+<img width="1353" height="546" alt="image" src="https://github.com/user-attachments/assets/01e3fb0f-86e9-471d-8e06-bb4453c4665e" />
+
 
 ### Step 6: Creating the Public Route Table
 
@@ -101,7 +122,8 @@ Created a separate route table to manage the traffic originating from the public
 
 This route table was used to define the internet connectivity path for public resources.
 
-**Screenshot:** Public route table creation.
+<img width="1890" height="698" alt="Screenshot 2026-12-21 140329" src="https://github.com/user-attachments/assets/af12d92d-07b6-4902-9179-b39a95fa2020" />
+
 
 ### Step 7: Adding the Internet Gateway Route
 
@@ -109,7 +131,12 @@ Opened the public route table and added an internet-bound route with the Interne
 
 The route directs traffic destined for external networks through the Internet Gateway.
 
-**Screenshot:** Public route configuration.
+<img width="1917" height="971" alt="Screenshot 2026-12-21 140519" src="https://github.com/user-attachments/assets/13ee1fe2-726d-4a17-b590-16fd13c8226f" />
+
+#
+
+<img width="1911" height="590" alt="Screenshot 2026-12-21 140543" src="https://github.com/user-attachments/assets/9113b59c-3ba0-4751-9a90-1f75623f9622" />
+
 
 ### Step 8: Associating the Public Subnet
 
@@ -117,7 +144,12 @@ Associated the public subnet with the newly configured public route table.
 
 This ensured that resources in the public subnet used the route configured for Internet Gateway connectivity.
 
-**Screenshot:** Public subnet route table association.
+<img width="1916" height="967" alt="Screenshot 2026-12-21 140608" src="https://github.com/user-attachments/assets/10ef5d62-e862-4fe8-8527-aa15fc876c8b" />
+
+#
+
+<img width="1911" height="717" alt="Screenshot 2026-12-21 140624" src="https://github.com/user-attachments/assets/acf7f2e3-792d-4221-8bb4-5cedf9a8e745" />
+
 
 ### Step 9: Creating the Private Route Table
 
@@ -125,7 +157,8 @@ Created another route table specifically for the private subnet.
 
 It was kept separate from the public route table so that private network traffic could follow a different routing path.
 
-**Screenshot:** Private route table creation.
+<img width="1897" height="876" alt="Screenshot 2026-12-21 140704" src="https://github.com/user-attachments/assets/8886bd41-eed9-4153-89db-5cc3dc098eeb" />
+
 
 ### Step 10: Deploying a NAT Gateway
 
@@ -133,7 +166,13 @@ Created a NAT Gateway and selected the public subnet as its location. Allocated 
 
 This gateway acts as the outbound internet access point for resources in the private subnet.
 
-**Screenshot:** NAT Gateway and Elastic IP configuration.
+<img width="1908" height="767" alt="Screenshot 2026-12-21 140737" src="https://github.com/user-attachments/assets/3aeb43d3-bac5-40e9-82e9-bb7d12fd5d0a" />
+
+#
+
+<img width="1917" height="932" alt="Screenshot 2026-12-21 140826" src="https://github.com/user-attachments/assets/f47cffce-ae83-4f87-9715-67609c9fe776" />
+
+
 
 ### Step 11: Configuring the Private Route Table
 
@@ -141,7 +180,8 @@ Updated the private route table by adding an internet-bound route with the NAT G
 
 This configuration allows private instances to send external traffic through the NAT Gateway.
 
-**Screenshot:** Private route table NAT Gateway route.
+<img width="1917" height="570" alt="Screenshot 2026-12-21 140914" src="https://github.com/user-attachments/assets/a4b96eef-b20a-4794-b661-c7749cfa67c1" />
+
 
 ### Step 12: Associating the Private Subnet
 
@@ -149,7 +189,12 @@ Associated the private subnet with the private route table.
 
 After this association, resources inside the private subnet could use the NAT Gateway route for outbound internet connectivity.
 
-**Screenshot:** Private subnet route table association.
+<img width="1911" height="940" alt="Screenshot 2026-12-21 140935" src="https://github.com/user-attachments/assets/73b53d6a-f3b8-4d42-b88b-491646f936c4" />
+
+#
+
+<img width="1902" height="600" alt="Screenshot 2026-12-21 140952" src="https://github.com/user-attachments/assets/c4c7f365-c102-4123-a586-633720e745f0" />
+
 
 ### Step 13: Launching an EC2 Instance in the Public Subnet
 
@@ -157,7 +202,12 @@ Created an EC2 instance and selected the public subnet during network configurat
 
 This instance was used to verify public internet connectivity and provide a connection point for accessing the private instance.
 
-**Screenshots:** Public EC2 instance configuration and launch.
+<img width="1887" height="921" alt="Screenshot 2026-12-21 141033" src="https://github.com/user-attachments/assets/af6869e4-b39c-4231-bbdc-cba1086891e4" />
+
+#
+
+<img width="1857" height="842" alt="Screenshot 2026-12-21 141116" src="https://github.com/user-attachments/assets/117fe573-b633-45db-8a9b-d574a855071c" />
+
 
 ### Step 14: Launching an EC2 Instance in the Private Subnet
 
@@ -165,7 +215,13 @@ Launched another EC2 instance inside the private subnet.
 
 This instance was configured to use the NAT Gateway for outbound internet communication rather than connecting directly to an Internet Gateway.
 
-**Screenshots:** Private EC2 instance configuration and launch.
+<img width="1905" height="892" alt="Screenshot 2026-12-21 141213" src="https://github.com/user-attachments/assets/23a03de9-2d0b-41ad-9cc2-64b2b6e2b592" />
+
+#
+
+<img width="1885" height="940" alt="Screenshot 2026-12-21 141251" src="https://github.com/user-attachments/assets/2aded787-4d14-477e-9e3a-dbca5cb0a597" />
+
+
 
 ### Step 15: Connecting to the Public EC2 Instance
 
@@ -177,7 +233,8 @@ After connecting, the Ubuntu terminal displayed the instance's private IP addres
 10.0.0.124
 ```
 
-**Screenshot:** SSH connection to public EC2.
+<img width="1316" height="1143" alt="Screenshot 2026-12-21 141810" src="https://github.com/user-attachments/assets/9858ace4-6452-4e38-b1a0-7cea37ac4c2e" />
+
 
 ### Step 16: Checking Internet Connectivity from the Public Instance
 
@@ -189,7 +246,8 @@ ping google.com
 
 Received successful responses, confirming that the public instance had internet connectivity.
 
-**Screenshot:** Successful ping from public EC2.
+<img width="1316" height="1143" alt="Screenshot 2026-12-21 141810" src="https://github.com/user-attachments/assets/4d3f96eb-541f-4fd9-9d27-5c91e0ef130f" />
+
 
 ### Step 17: Preparing the PEM Key for Private Instance Access
 
@@ -207,7 +265,8 @@ The key content was placed in the file so it could be used for the SSH connectio
 
 **Security note:** Never upload a private PEM key to GitHub or share its contents publicly. Use secure file transfer or SSH agent forwarding where appropriate instead of copying private key contents into public locations.
 
-**Screenshots:** PEM key file preparation and file permissions.
+<img width="765" height="638" alt="Screenshot 2026-12-21 141857" src="https://github.com/user-attachments/assets/70f5a990-abb8-4000-a7f7-46d8b7d9825e" />
+
 
 ### Step 18: Connecting to the Private EC2 Instance
 
@@ -219,7 +278,8 @@ After the connection was successful, the Ubuntu terminal displayed the private I
 10.0.0.140
 ```
 
-**Screenshot:** SSH connection to private EC2.
+<img width="947" height="381" alt="Screenshot 2026-12-21 143137" src="https://github.com/user-attachments/assets/b179ad5b-d41a-49da-88a7-9bbce8e77e10" />
+
 
 ### Step 19: Verifying Internet Access from the Private Instance
 
@@ -231,7 +291,8 @@ ping google.com
 
 The successful responses demonstrated that the private instance could access the internet through the NAT Gateway.
 
-**Screenshot:** Successful ping from private EC2.
+<img width="1003" height="1063" alt="Screenshot 2026-12-21 143217" src="https://github.com/user-attachments/assets/77f291f8-e26a-41a1-900e-ff1bb7d0fb80" />
+
 
 ## 5. Network Traffic Flow
 
