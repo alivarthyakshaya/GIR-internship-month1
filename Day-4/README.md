@@ -317,21 +317,191 @@ The diagram represents the major components of a VPC. In an actual architecture,
 
 ## 13. Practical Implementation
 
-The practical activities performed using the AWS Management Console will be documented in this section.
+### Process 1 – Creating a VPC
 
-The following activities will be included:
+**Step 1:** Clicked on Create VPC and selected the VPC only option.
 
-- Exploring the default VPC.
-- Creating a custom VPC.
-- Configuring IPv4 CIDR blocks.
-- Creating public and private subnets.
-- Creating and attaching an Internet Gateway.
-- Configuring route tables.
-- Exploring Security Groups.
-- Understanding Network ACLs.
-- Examining VPC network connectivity.
+<img width="1756" height="870" alt="Screenshot 2026-12-14 182822" src="https://github.com/user-attachments/assets/36e422fa-3f5f-4575-a71b-37fda6ff7421" />
 
-*Screenshots and step-by-step practical explanations will be added after completing the activities.*
+
+**Step 2:** Entered a name for the VPC and configured the IPv4 CIDR block.
+
+<img width="1350" height="585" alt="image" src="https://github.com/user-attachments/assets/5699dd27-6053-4162-b479-cc6bbace6479" />
+
+**Step 3:** Reviewed the remaining settings and created the VPC.
+
+<img width="1350" height="578" alt="image" src="https://github.com/user-attachments/assets/3aa50053-a83c-4597-9513-b2cf81d504b8" />
+
+
+**Step 4:** Verified that the newly created VPC was available in the VPC dashboard.
+
+<img width="1357" height="567" alt="image" src="https://github.com/user-attachments/assets/7f90d7a1-6e29-4f0e-91a9-de56247ff087" />
+
+
+### Process 2 – Creating an Internet Gateway
+
+**Step 6:** Opened Internet Gateways from the VPC navigation panel and Selected Create Internet Gateway.
+
+<img width="1355" height="472" alt="image" src="https://github.com/user-attachments/assets/5f01f96b-8662-4cae-a261-5804c4ad77dd" />
+
+**Step 7:** Enter a name for Internet Gateway.
+
+**Step 8:** Created the Internet Gateway and opened its details.
+
+<img width="1356" height="465" alt="image" src="https://github.com/user-attachments/assets/f2859e4f-5e34-4425-9282-487009716cf7" />
+
+**Step 9:** Selected the Attach to VPC option and chose the VPC created earlier.
+
+<img width="1345" height="493" alt="image" src="https://github.com/user-attachments/assets/3eec3069-9be3-4f01-9023-933c9666608c" />
+
+**Step 10:** Attached the Internet Gateway and verified its status.
+
+<img width="1355" height="460" alt="image" src="https://github.com/user-attachments/assets/6ad160db-7383-40d0-9de0-6ae16ff87454" />
+
+
+### Process 3 – Creating Subnets
+
+**Step 11:** Navigated to the Subnets section and selected Create Subnet.
+
+<img width="1351" height="401" alt="image" src="https://github.com/user-attachments/assets/21c81082-ecfb-4fa9-be43-46eadf13c614" />
+
+**Step 12:** Selected the previously created VPC.
+
+**Step 13:** Entered the subnet name, selected the Availability Zone and provided the IPv4 CIDR block.
+
+<img width="1345" height="557" alt="image" src="https://github.com/user-attachments/assets/4ec812d4-01f5-4c50-b4ff-3c4c821daf5f" />
+
+**Step 14:** Used Add new subnet to configure additional subnets.
+
+<img width="1357" height="563" alt="image" src="https://github.com/user-attachments/assets/25416b53-6cc6-48fc-a75e-f7db4a0f6ca4" />
+
+**Step 15:** Created the required public and private subnets.
+
+<img width="1338" height="565" alt="image" src="https://github.com/user-attachments/assets/8fb9b6c9-aa91-4d33-b9b3-08ff67caa390" />
+
+**Step 16:** Verified that all the created subnets appeared in the subnet list.
+
+<img width="1356" height="487" alt="image" src="https://github.com/user-attachments/assets/cf829f54-3217-4035-b8d7-0cc6c1954a63" />
+
+### Activity 4 – Creating Route Tables
+
+**Step 17:** Opened the Route Tables section from the VPC dashboard.
+
+<img width="1348" height="366" alt="image" src="https://github.com/user-attachments/assets/6e3fa44a-7acb-4727-a68c-9d22f672d916" />
+
+**Step 18:** Selected Create Route Table and entered a name.
+
+<img width="1337" height="577" alt="image" src="https://github.com/user-attachments/assets/0da54637-4414-469b-bb72-7aae42bfec73" />
+
+
+**Step 19:** Associated the route table with the created VPC.
+
+<img width="1352" height="250" alt="image" src="https://github.com/user-attachments/assets/9857c833-c172-49f9-8d3a-02d9c09d325e" />
+
+
+**Step 20:** Created the route table and checked its details.
+
+<img width="1348" height="390" alt="image" src="https://github.com/user-attachments/assets/2c27b9a7-b549-448c-9d14-5fd55715bc4d" />
+
+
+### Process 5 – Configuring Routes
+
+**Step 21:** Selected the newly created route table and opened the Routes tab.
+
+**Step 22:** Clicked Edit Routes to modify the routing configuration.
+
+<img width="1350" height="572" alt="image" src="https://github.com/user-attachments/assets/5c2d7e1b-eca3-45ef-b6a0-636736fe1397" />
+
+
+**Step 23:** Added a route for internet traffic and selected the Internet Gateway as the target.
+
+<img width="1345" height="480" alt="image" src="https://github.com/user-attachments/assets/2eb9da64-be68-4cb4-81a9-364c8dae5e45" />
+
+
+**Step 24:** Saved the route changes and verified that the route was active.
+
+<img width="1341" height="572" alt="image" src="https://github.com/user-attachments/assets/76eea8be-e2f1-4a4d-bde8-81f4a77c0ff3" />
+
+
+### Process 6 – Subnet Associations
+
+**Step 25:** Opened the Subnet Associations tab in the route table.
+
+**Step 26:** Selected Edit Subnet Associations.
+
+<img width="1368" height="528" alt="image" src="https://github.com/user-attachments/assets/57fec116-a4b2-4165-a550-6f031b8b1cb5" />
+
+
+**Step 27:** Chose the required subnets from the available subnet list.
+
+<img width="1352" height="530" alt="image" src="https://github.com/user-attachments/assets/6ad028a7-0dc3-411e-a21c-5b6033e3d0dd" />
+
+
+**Step 28:** Saved the associations and checked whether the selected subnets were displayed correctly.
+
+
+## 3. Launching an EC2 Instance
+
+### Process 7 – Opening EC2
+
+**Step 29:** Searched for EC2 in the AWS Console and opened the service.
+
+**Step 30:** Selected Launch Instance from the EC2 dashboard.
+
+### Process 8 – Configuring the Instance
+
+**Step 31:** Entered a name for the EC2 instance.
+
+**Step 32:** Selected an operating system image from the available AMIs.
+
+<img width="1338" height="577" alt="image" src="https://github.com/user-attachments/assets/f889186a-4987-4bf4-9c68-dc2330faaa0a" />
+
+
+**Step 33:** Chose the required instance type.
+
+**Step 34:** Selected an existing key pair for connecting to the instance.
+
+<img width="1325" height="541" alt="image" src="https://github.com/user-attachments/assets/9d32968e-d234-4f1f-983b-13d0d818f315" />
+
+
+### Process 9 – Network Configuration
+
+**Step 35:** Opened the Network Settings section and selected Edit.
+
+**Step 36:** Selected the previously created VPC and the required subnet.
+
+**Step 37:** Configured Auto-assign Public IP as enabled.
+
+**Step 38:** Reviewed the security group and inbound traffic settings.
+
+<img width="867" height="523" alt="image" src="https://github.com/user-attachments/assets/24018eae-5b06-40f0-80bf-39a4e7627587" />
+
+### Process 10 – Storage and Launch
+
+**Step 39:** Checked the storage configuration and reviewed the instance summary.
+
+**Step 40:** Clicked Launch Instance to start the EC2 instance.
+
+<img width="1322" height="475" alt="image" src="https://github.com/user-attachments/assets/543d50d6-1408-4497-97c2-ab3c7803c77e" />
+
+**Step 41:** Verified the successful launch message and checked the instance status.
+
+
+### Process 11 – Connecting to the Instance
+
+**Step 42:** Selected the running EC2 instance and opened the Connect option.
+
+<img width="1353" height="326" alt="image" src="https://github.com/user-attachments/assets/8d98f9b6-bfc1-407a-8e47-8184298fddfb" />
+
+**Step 43:** Viewed the EC2 Instance Connect details and connection instructions.
+
+<img width="1338" height="642" alt="Screenshot 2026-12-19 092431" src="https://github.com/user-attachments/assets/03f85183-fcf5-4e9b-9e68-903e1971d854" />
+
+#
+
+<img width="591" height="220" alt="image" src="https://github.com/user-attachments/assets/669aa181-b182-4b0e-b9a3-baad1f73b9c1" />
+
+
 
 ## 14. Conclusion
 
