@@ -228,14 +228,76 @@ The practical activities performed using the AWS Management Console will be docu
 
 The following activities will be included:
 
-- Creating an S3 bucket.
-- Uploading files into the bucket.
-- Viewing stored objects.
-- Exploring bucket properties and permissions.
-- Understanding access settings.
-- Emptying and deleting the bucket.
+1. Creating an S3 bucket.
 
-*Screenshots and step-by-step explanations will be added after completing the practical activities.*
+<img width="1407" height="815" alt="image" src="https://github.com/user-attachments/assets/e180ab12-1f7b-40a7-b29d-798a82918e7a" />
+
+#
+
+<img width="1450" height="571" alt="image" src="https://github.com/user-attachments/assets/630f4e7d-305b-4df1-af00-602902e9fae9" />
+
+#
+
+<img width="1415" height="758" alt="image" src="https://github.com/user-attachments/assets/68883c2d-fc22-41fb-a26a-5e2e2421d2d7" />
+
+#
+
+<img width="1408" height="725" alt="image" src="https://github.com/user-attachments/assets/50a464b0-dc97-4055-98f2-3b9f66625072" />
+
+#
+
+<img width="1442" height="722" alt="image" src="https://github.com/user-attachments/assets/64817db9-e4ab-441d-a55e-f4323599e010" />
+
+2. Uploading files into the bucket.
+
+<img width="1445" height="540" alt="image" src="https://github.com/user-attachments/assets/89fea62d-12a8-4314-883d-ee533c6e3ec1" />
+
+#
+
+<img width="1440" height="718" alt="image" src="https://github.com/user-attachments/assets/2b857144-a3b7-41a3-a532-9e90df558777" />
+
+#
+
+<img width="1447" height="655" alt="image" src="https://github.com/user-attachments/assets/dda10365-073d-475a-ab32-add2c6e6297f" />
+
+#
+
+<img width="1430" height="727" alt="image" src="https://github.com/user-attachments/assets/1ba75089-f7ec-4f00-9e1d-c209d8d99a62" />
+
+#
+
+<img width="1446" height="652" alt="image" src="https://github.com/user-attachments/assets/dd690c01-0af8-40f8-912c-d293426d9935" />
+
+3. Viewing stored objects.
+4. Exploring bucket properties and permissions.
+
+<img width="1440" height="422" alt="image" src="https://github.com/user-attachments/assets/71355508-8901-4f9c-9e8c-73c07b99c1c8" />
+
+#
+<img width="1433" height="657" alt="image" src="https://github.com/user-attachments/assets/dfaf6832-e4e2-4230-81a7-041a54021eca" />
+
+#
+
+<img width="1447" height="535" alt="image" src="https://github.com/user-attachments/assets/0bf0d8f8-ea56-450e-b34c-7dc9eaa7eb33" />
+
+#
+
+<img width="1448" height="572" alt="image" src="https://github.com/user-attachments/assets/0d4726f3-1eaf-4649-b2bf-61795036b4cd" />
+
+5. Understanding access settings.
+
+<img width="1048" height="483" alt="image" src="https://github.com/user-attachments/assets/134e0abc-ce2c-4ed7-8d1d-f61f6ea0a886" />
+
+#
+
+<img width="1433" height="387" alt="image" src="https://github.com/user-attachments/assets/2758c075-da6b-4f2c-a5ea-a113f5ecf340" />
+
+#
+
+<img width="1441" height="665" alt="image" src="https://github.com/user-attachments/assets/46ecb048-adaa-41b5-9b6f-83720d9356ef" />
+
+6. Emptying and deleting the bucket.
+
 
 ## 12. Key Takeaways
 
