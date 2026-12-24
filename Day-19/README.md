@@ -229,10 +229,25 @@ In this practical session, Jenkins was installed on an AWS EC2 instance. After c
 - Open the AWS Management Console.
 - Navigate to the EC2 service.
 - Select **Launch instances**.
+
+<img width="1880" height="947" alt="Screenshot 2026-12-24 203858" src="https://github.com/user-attachments/assets/5035c59e-c407-49f2-89fd-ac8039550142" />
+
+#
+ 
 - Enter `Jenkins-master` as the instance name.
 - Select the Ubuntu operating system.
+
+<img width="1227" height="912" alt="Screenshot 2026-12-24 203947" src="https://github.com/user-attachments/assets/4bc0ed81-6f94-4b8c-9651-0befa9453f16" />
+
+#
+
 - Choose the `m7i-flex.large` instance type.
 - Select the required key pair for SSH connectivity.
+
+<img width="1238" height="633" alt="Screenshot 2026-12-24 204153" src="https://github.com/user-attachments/assets/aecdf7e2-f338-4651-825e-a4304abb4ccc" />
+
+#
+
 - Configure the storage capacity as 80 GB.
 - Review the instance configuration and launch the instance.
 
@@ -244,10 +259,10 @@ In this practical session, Jenkins was installed on an AWS EC2 instance. After c
 | Instance Type | m7i-flex.large |
 | Operating System | Ubuntu |
 | Storage | 80 GB |
-| HTTP Port | 80 |
 | Jenkins Port | 8080 |
 
-![EC2 Instance Configuration](screenshots/ss1.png)
+<img width="1912" height="995" alt="Screenshot 2026-12-24 204431" src="https://github.com/user-attachments/assets/b373fba7-8c95-4786-9cc0-1cf43449a5fe" />
+
 
 ### Step 2: Configure Network Settings
 
@@ -257,7 +272,8 @@ During the class, an HTTP rule was configured using port 80 and the custom sourc
 
 Jenkins uses port 8080 by default, so browser access to Jenkins also requires connectivity on port 8080. Restrict administrative access to your own IP address rather than exposing it publicly.
 
-![EC2 Network Settings](screenshots/ss2.png)
+<img width="1912" height="995" alt="Screenshot 2026-12-24 204431" src="https://github.com/user-attachments/assets/68303fa4-b09d-4a37-a2ef-8a6ee301a9e7" />
+
 
 ### Step 3: Connect to the EC2 Instance
 
@@ -269,20 +285,27 @@ Open Git Bash and connect to the instance using the SSH command.
 ssh -i "aws.pem" ubuntu@<public-ipv4-dns>
 ```
 
+<img width="1917" height="832" alt="Screenshot 2026-12-24 204852" src="https://github.com/user-attachments/assets/c0bd8def-b937-49f3-bc3b-c498b0435db6" />
+
+#
+
+<img width="1915" height="941" alt="Screenshot 2026-12-24 204906" src="https://github.com/user-attachments/assets/05b673e8-d576-4164-9b60-d4b7a870fcdf" />
+
 Replace the key filename and public DNS with the values associated with the instance.
 
 After successful connection, the terminal provides access to the Ubuntu server.
 
-![Connecting to EC2 Using Git Bash](screenshots/ss3.png)
+<img width="1687" height="890" alt="Screenshot 2026-12-24 205138" src="https://github.com/user-attachments/assets/0b73c009-d958-49a0-83e3-78ee41a362dc" />
+
 
 ### Step 4: Set the Hostname
 
 The hostname identifies the server within the operating system.
 
-Set the hostname to `jenkins-master` using the following command:
+Set the hostname to `JenkinsMaster` using the following command:
 
 ```bash
-sudo hostnamectl set-hostname jenkins-master
+sudo hostnamectl set-hostname JenkinsMaster
 ```
 
 Verify the hostname:
@@ -293,7 +316,8 @@ hostname
 
 Using a recognizable hostname makes it easier to identify the Jenkins server when working with multiple instances.
 
-![Setting the Jenkins Server Hostname](screenshots/ss4.png)
+<img width="1706" height="1020" alt="Screenshot 2026-12-24 205744" src="https://github.com/user-attachments/assets/b6b84523-c87e-471f-b3fa-72ef55f4ed94" />
+
 
 ### Step 5: Update the Package Repository
 
@@ -305,7 +329,8 @@ sudo apt update
 
 This command refreshes the package index and helps the system identify available software versions.
 
-![Updating the Package Repository](screenshots/ss5.png)
+<img width="1706" height="1020" alt="Screenshot 2026-12-24 205744" src="https://github.com/user-attachments/assets/eea5a457-bb8c-4179-8531-6391014462d6" />
+
 
 ### Step 6: Check the Java Version
 
@@ -335,9 +360,8 @@ java -version
 
 Java 25 is supported by recent Jenkins releases. The headless runtime provides the components required to run Java applications without a graphical desktop environment.
 
-![Java Installation](screenshots/ss6.png)
+<img width="1780" height="952" alt="Screenshot 2026-12-24 205807" src="https://github.com/user-attachments/assets/b08ab36e-cb62-4d17-b85d-16d509761527" />
 
-![Java Version Verification](screenshots/ss7.png)
 
 ### Step 7: Add the Jenkins Repository Key
 
@@ -352,7 +376,8 @@ https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
 
 The signing key allows the package manager to verify packages provided by the Jenkins repository.
 
-![Downloading the Jenkins Repository Key](screenshots/ss8.png)
+<img width="1865" height="1075" alt="Screenshot 2026-12-24 210643" src="https://github.com/user-attachments/assets/c969817f-dca8-4e11-9dff-d15662a0d3a2" />
+
 
 ### Step 8: Add the Jenkins Package Repository
 
@@ -374,7 +399,8 @@ sudo apt update
 
 If Jenkins cannot be located during the first installation attempt, verify that the repository was added successfully and the package index has been updated.
 
-![Adding the Jenkins Repository](screenshots/ss9.png)
+<img width="1865" height="1075" alt="Screenshot 2026-12-24 210643" src="https://github.com/user-attachments/assets/ec31e5f9-8d0c-4ce8-a127-d3747932ffaf" />
+
 
 ### Step 9: Install Jenkins
 
@@ -400,13 +426,20 @@ Active: active (running)
 
 This indicates that the Jenkins service is running successfully.
 
-![Installing Jenkins](screenshots/ss10.png)
+<img width="1826" height="1065" alt="Screenshot 2026-12-24 211020" src="https://github.com/user-attachments/assets/e66ab0dd-c46c-4372-ad73-f64ee662af47" />
 
-![Jenkins Service Status](screenshots/ss11.png)
+#
+
+<img width="1901" height="812" alt="Screenshot 2026-12-24 211031" src="https://github.com/user-attachments/assets/d369a7d0-368d-4a04-ba5f-1fc7180ce292" />
+
 
 ### Step 10: Access Jenkins in the Browser
 
 Return to the AWS EC2 dashboard and copy the public IPv4 address of the Jenkins instance.
+
+<img width="1917" height="785" alt="Screenshot 2026-12-24 211409" src="https://github.com/user-attachments/assets/230bcb1b-112a-4a65-9e31-e12e86e23588" />
+
+#
 
 Open a new browser tab and enter the address using port 8080.
 
@@ -418,7 +451,8 @@ The Jenkins **Unlock Jenkins** page appears when accessing a newly installed Jen
 
 The page requests an initial administrator password to continue the setup process.
 
-![Unlock Jenkins Page](screenshots/ss12.png)
+<img width="1908" height="1048" alt="Screenshot 2026-12-24 211430" src="https://github.com/user-attachments/assets/6cbad8d9-a609-4324-b908-ab40fd07cb24" />
+
 
 ### Step 11: Retrieve the Initial Administrator Password
 
@@ -464,11 +498,8 @@ sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 
 Copy the generated password and enter it on the Unlock Jenkins page.
 
-**Note:** The administrator password must not be visible in screenshots uploaded to GitHub. Hide or crop the password before uploading the image.
+<img width="1866" height="862" alt="Screenshot 2026-12-24 212114" src="https://github.com/user-attachments/assets/bf5fbcc1-1573-4a91-8da6-4ed240911e7d" />
 
-![Locating the Jenkins Secrets Directory](screenshots/ss13.png)
-
-![Unlocking Jenkins](screenshots/ss14.png)
 
 ### Step 12: Install Suggested Plugins
 
@@ -482,9 +513,12 @@ Wait until the installation process is completed.
 
 These plugins provide support for common automation activities and integrations.
 
-![Customize Jenkins](screenshots/ss15.png)
+<img width="1198" height="945" alt="Screenshot 2026-12-24 212540" src="https://github.com/user-attachments/assets/bc2eaf3d-8cb7-4707-a09c-f26ba530cfde" />
 
-![Suggested Plugins Installation](screenshots/ss16.png)
+#
+
+<img width="1236" height="967" alt="Screenshot 2026-12-24 212706" src="https://github.com/user-attachments/assets/7d5a105f-144d-4d79-86a1-3fb5df838a3d" />
+
 
 ### Step 13: Create the First Administrator User
 
@@ -502,7 +536,12 @@ Select **Save and Continue**.
 
 This account is used to access and manage the Jenkins server.
 
-![Creating the Administrator User](screenshots/ss17.png)
+<img width="1230" height="952" alt="Screenshot 2026-12-24 212919" src="https://github.com/user-attachments/assets/ffe762b9-ca35-4640-a1c3-6c374e68f86a" />
+
+#
+
+<img width="1227" height="961" alt="Screenshot 2026-12-24 213020" src="https://github.com/user-attachments/assets/decc4fe9-446e-4392-87f5-8bc5695b1312" />
+
 
 ### Step 14: Configure the Jenkins Instance
 
@@ -516,9 +555,11 @@ Once the configuration is completed, Jenkins displays the message:
 
 Select **Start using Jenkins** to open the dashboard.
 
-![Instance Configuration](screenshots/ss18.png)
+<img width="1237" height="965" alt="Screenshot 2026-12-24 213100" src="https://github.com/user-attachments/assets/e4e7743c-20e2-4c56-b25c-1fb9a5a890ce" />
 
-![Jenkins Ready](screenshots/ss19.png)
+#
+
+<img width="1223" height="957" alt="Screenshot 2026-12-24 213108" src="https://github.com/user-attachments/assets/61dfe1dc-d86d-459d-8f48-3149d81e3af3" />
 
 ### Step 15: Open the Jenkins Dashboard
 
@@ -526,7 +567,8 @@ The Jenkins dashboard provides access to jobs, build history, server settings an
 
 From this dashboard, new jobs can be created and existing jobs can be managed.
 
-![Jenkins Dashboard](screenshots/ss20.png)
+<img width="1898" height="880" alt="Screenshot 2026-12-24 213347" src="https://github.com/user-attachments/assets/d63d22c8-81f6-410d-bc80-92d0083fcf76" />
+
 
 ### Step 16: Create a New Pipeline Job
 
@@ -542,7 +584,8 @@ Select **Pipeline** as the job type and click **OK**.
 
 This creates a new pipeline job that can be configured with multiple automation stages.
 
-![Creating a New Pipeline Job](screenshots/ss21.png)
+<img width="822" height="883" alt="Screenshot 2026-12-24 213455" src="https://github.com/user-attachments/assets/85a85323-534e-47d7-a233-117338af740e" />
+
 
 ### Step 17: Configure the Pipeline Script
 
@@ -551,6 +594,8 @@ After creating the pipeline job, the configuration page appears.
 Navigate to the **Pipeline** section and select the script option.
 
 The pipeline script contains the instructions that Jenkins follows during execution.
+
+<img width="1861" height="1032" alt="Screenshot 2026-12-24 214134" src="https://github.com/user-attachments/assets/a98d90d7-305a-4675-8e78-d060573b666b" />
 
 The stages discussed in the session included:
 
@@ -563,7 +608,8 @@ The stages are organized within a pipeline script so that Jenkins can execute th
 
 After entering the script, save the configuration.
 
-![Pipeline Script Configuration](screenshots/ss22.png)
+<img width="1847" height="1003" alt="Screenshot 2026-12-24 214648" src="https://github.com/user-attachments/assets/2a689a70-4bf1-4192-9442-90026b96c0fa" />
+
 
 ### Step 18: Execute the Pipeline
 
@@ -575,7 +621,8 @@ Select **Build Now** to start executing the pipeline.
 
 Jenkins begins processing the stages defined in the pipeline script.
 
-![Executing the Pipeline](screenshots/ss23.png)
+<img width="1891" height="767" alt="Screenshot 2026-12-24 214924" src="https://github.com/user-attachments/assets/d6c2477e-30e9-4f6a-9257-6a20b0df7dc9" />
+
 
 ### Step 19: Verify the Build Status
 
@@ -587,7 +634,8 @@ The build status indicates whether the pipeline completed successfully or encoun
 
 A successful build indicates that the configured pipeline execution completed without a reported failure.
 
-![Pipeline Build Status](screenshots/ss24.png)
+<img width="1892" height="810" alt="Screenshot 2026-12-24 214933" src="https://github.com/user-attachments/assets/c239a687-135c-47d4-8f3b-251a89dc5c15" />
+
 
 ### Step 20: View the Console Output
 
@@ -603,7 +651,8 @@ Finished: SUCCESS
 
 Console output helps developers understand the sequence of execution and identify the stage where a failure occurs, if any.
 
-![Pipeline Console Output](screenshots/ss25.png)
+<img width="1917" height="1023" alt="Screenshot 2026-12-24 215115" src="https://github.com/user-attachments/assets/63cf71fd-135f-4863-be79-0853f9f17f34" />
+
 
 ### Step 21: Install the Pipeline Stage View Plugin
 
@@ -622,9 +671,20 @@ Follow these steps:
 
 The plugin provides a graphical representation of pipeline stages and their execution results.
 
-![Searching for Pipeline Stage View](screenshots/ss26.png)
+<img width="1902" height="806" alt="Screenshot 2026-12-24 215136" src="https://github.com/user-attachments/assets/dbac9dea-9012-4b63-9de5-5121a0d40b8a" />
 
-![Plugin Installation Successful](screenshots/ss27.png)
+#
+
+<img width="1907" height="781" alt="Screenshot 2026-12-24 215313" src="https://github.com/user-attachments/assets/d044d03b-0f95-4964-b462-878f195aae76" />
+
+#
+
+<img width="1901" height="630" alt="Screenshot 2026-12-24 215337" src="https://github.com/user-attachments/assets/996a5b3a-7f2f-4fb1-9492-0dabee00043b" />
+
+#
+
+<img width="1790" height="1036" alt="Screenshot 2026-12-24 215407" src="https://github.com/user-attachments/assets/d3bbcfe0-e840-44a3-a93e-2f0e8715e428" />
+
 
 ### Step 22: View the Pipeline Stage Diagram
 
@@ -636,7 +696,11 @@ The Stage View displays the different stages of the pipeline along with their ex
 
 This makes it easier to understand the workflow and identify which stages have completed successfully.
 
-![Jenkins Pipeline Stage View](screenshots/ss28.png)
+<img width="1906" height="552" alt="Screenshot 2026-12-24 215429" src="https://github.com/user-attachments/assets/9f7b5ca7-1c1e-4a75-908e-7703aafbe24c" />
+
+#
+
+<img width="1912" height="716" alt="Screenshot 2026-12-24 215541" src="https://github.com/user-attachments/assets/fb458c19-a905-461e-9a99-86dafdc4f4b7" />
 
 ## 12. Conclusion
 
