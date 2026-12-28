@@ -104,3 +104,4 @@ root remote directory will be the getting from pwd
 
 <img width="1886" height="515" alt="Screenshot 2026-12-27 190919" src="https://github.com/user-attachments/assets/dd3a9fa2-82bc-48d3-8d51-3eee011ac402" />
 
+<img width="1911" height="807" alt="Screenshot 2026-12-27 192321" src="https://github.com/user-attachments/assets/cdbb445d-f0a9-437b-9eb7-40b13f664c1b" />
