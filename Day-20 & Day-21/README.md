@@ -1,3 +1,192 @@
+#### Name: Alivarthy Akshaya
+#### Student ID: STU-00057
+#### Internship: DevSecOps
+#### Organization: GIR Technologies
+
+# Day 20 & Day 21 – Jenkins Fundamentals & Pipelines
+
+## 1. Introduction
+
+In these sessions, we learned how Jenkins pipelines and GitHub webhooks help automate software development activities.
+
+On Day 20, we focused on Jenkins pipelines, Jenkinsfile, pipeline stages, steps, Groovy syntax and build logs.
+
+On Day 21, we learned about GitHub webhooks and how they connect GitHub repositories with Jenkins to trigger automated builds when changes are made.
+
+These concepts help reduce manual work and make the software development process more efficient.
+
+---
+
+# Day 20 – Jenkins Pipeline
+
+## 2. What is a Jenkins Pipeline?
+
+A Jenkins Pipeline is a set of automated steps used to build, test and deliver an application.
+
+Instead of performing each task manually, we can define the entire workflow in a pipeline and allow Jenkins to execute it automatically.
+
+A pipeline divides the process into different stages, making it easier to understand, monitor and troubleshoot the execution.
+
+## 3. What is a Jenkinsfile?
+
+A Jenkinsfile is a text file that contains the instructions for executing a Jenkins pipeline.
+
+It defines the stages, steps and commands that Jenkins needs to perform during a build.
+
+The Jenkinsfile is generally stored in the application's source code repository so that the pipeline configuration can be maintained along with the project.
+
+## 4. What is Groovy?
+
+Groovy is a programming language used by Jenkins to define pipeline scripts.
+
+Jenkins uses Groovy-based syntax to describe different stages and steps of a pipeline.
+
+It allows developers to organize build instructions and automate tasks in a structured way.
+
+## 5. Pipeline Stages
+
+Stages divide a pipeline into separate sections, where each section represents a major activity in the build process.
+
+Some commonly used stages are:
+
+- **Git Checkout:** Retrieves the application source code from a Git repository.
+- **Test:** Runs test cases to check whether the application is working correctly.
+- **Build:** Compiles and packages the application.
+- **Docker Image:** Creates a Docker image containing the application.
+
+Dividing a pipeline into stages makes it easier to identify where a build succeeds or fails.
+
+## 6. Pipeline Steps
+
+Steps are the individual instructions executed inside a pipeline stage.
+
+For example, a stage may contain a command to retrieve source code, run Maven tests or build a Docker image.
+
+Jenkins executes these steps in the order defined in the pipeline.
+
+## 7. Types of Jenkins Pipelines
+
+### Declarative Pipeline
+
+A Declarative Pipeline follows a structured syntax and uses predefined sections such as `pipeline`, `agent`, `stages` and `steps`.
+
+It is easier to read and maintain, especially for beginners.
+
+### Scripted Pipeline
+
+A Scripted Pipeline provides more flexibility and uses Groovy-based programming syntax to define the workflow.
+
+It is useful when more complex pipeline logic is required.
+
+## 8. Pipeline Execution and Build Logs
+
+Once a pipeline is configured, Jenkins executes the defined stages and displays the execution results.
+
+Build logs provide information about the commands executed, stage progress, errors and final build status.
+
+They are useful when checking whether a pipeline completed successfully or when identifying problems during execution.
+
+---
+
+# Day 21 – Jenkins Webhooks
+
+## 9. What is a Webhook?
+
+A webhook is a mechanism that allows one application to notify another application automatically when a particular event occurs.
+
+Instead of continuously checking for changes, the receiving application gets notified when an event takes place.
+
+In our practical, we learned how GitHub can notify Jenkins when changes are made to a repository.
+
+For example, when a developer pushes new code to GitHub, a webhook can notify Jenkins and trigger a new build.
+
+## 10. What are GitHub Webhooks?
+
+GitHub webhooks allow a GitHub repository to send event notifications to an external application.
+
+These notifications are sent through HTTP requests to a configured URL.
+
+When connected with Jenkins, GitHub can notify Jenkins about repository events such as:
+
+- Code pushes.
+- Pull request activities.
+- Other configured repository events.
+
+This helps automate the build process whenever new changes are introduced.
+
+## 11. What are Build Triggers?
+
+Build triggers define the conditions under which Jenkins should start a job.
+
+A Jenkins job can be started manually or automatically through configured triggers.
+
+Some common build triggers include:
+
+- Manual build trigger.
+- Scheduled build trigger.
+- GitHub webhook trigger.
+- Source code management polling.
+
+Using webhooks helps Jenkins start builds based on repository events rather than depending only on manual execution.
+
+## 12. Jenkins and GitHub Integration
+
+Jenkins can be integrated with GitHub to automate the process of retrieving and building application code.
+
+The basic workflow is:
+
+1. A developer makes changes to the source code.
+2. Changes are committed and pushed to GitHub.
+3. GitHub sends a webhook notification to Jenkins.
+4. Jenkins receives the notification and triggers the configured job.
+5. The pipeline executes its defined stages.
+6. Jenkins displays the build results.
+
+This integration connects source code management with the automated build process.
+
+## 13. Webhook Security
+
+Webhook security is important because webhooks allow external applications to communicate with Jenkins.
+
+Some important security practices include:
+
+- Use HTTPS for secure communication.
+- Protect webhook secrets and credentials.
+- Allow only trusted and required events.
+- Restrict access to Jenkins.
+- Avoid exposing sensitive information in configuration files or logs.
+- Verify incoming webhook requests where supported.
+
+These precautions help prevent unauthorized requests from triggering or interacting with Jenkins.
+
+## 14. Benefits of Jenkins Webhooks
+
+- Automatically notifies Jenkins about repository changes.
+- Reduces the need for manual build execution.
+- Connects GitHub with Jenkins.
+- Helps start builds whenever configured events occur.
+- Supports continuous integration workflows.
+- Makes the development process faster and more consistent.
+
+---
+
+## 15. Conclusion
+
+The combined Day 20 and Day 21 sessions helped us understand how Jenkins pipelines and GitHub webhooks work together to automate software development activities.
+
+On Day 20, we learned about Jenkinsfiles, Groovy syntax, pipeline stages, steps and build logs.
+
+On Day 21, we learned how GitHub webhooks connect repository events with Jenkins build triggers and support automated pipeline execution.
+
+Overall, these sessions helped us understand how Jenkins supports continuous integration by automating repetitive tasks and connecting source code changes with the build process.
+
+
+
+
+
+
+
+
 DAY-20
 
 <img width="1917" height="832" alt="Screenshot 2026-12-24 204852" src="https://github.com/user-attachments/assets/1d461209-82b2-4af8-a9ed-54c21c3ce02b" />
