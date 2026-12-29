@@ -147,11 +147,17 @@ Note the user ARN and AWS account ID for configuring the policies.
 7. Enter the role name.
 8. Review the configuration and click **Create role**.
 
-Example role name:
+<img width="1307" height="512" alt="image" src="https://github.com/user-attachments/assets/97f2e548-3ba2-4ee5-8e4c-0cbb1032c9ed" />
 
-`Day16-SameAccount-AssumeRole`
+#
 
-![Create IAM Role](screenshots/ss2.png)
+<img width="1307" height="647" alt="image" src="https://github.com/user-attachments/assets/d13b9dbd-9312-4141-8bb6-af413fda06da" />
+
+#
+
+<img width="1301" height="307" alt="image" src="https://github.com/user-attachments/assets/168742d8-c4cd-456d-96a9-950d46a157c3" />
+
+#
 
 ### Step 3 – Configure the Trust Policy
 
