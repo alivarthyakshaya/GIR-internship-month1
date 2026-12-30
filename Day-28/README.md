@@ -93,6 +93,7 @@ ssh -i <key-file.pem> ubuntu@<Public-IP>
 
 <img width="1546" height="982" alt="image" src="https://github.com/user-attachments/assets/23e63d56-9d26-4f41-a013-63d93a4c2ffb" />
 
+#
 
 **Step 2: Navigate to the Project Directory**
 
@@ -106,6 +107,7 @@ ls
 
 <img width="1105" height="307" alt="image" src="https://github.com/user-attachments/assets/c93078e8-e8a4-4e4d-a029-7bcdc6b46f33" />
 
+#
 
 **Step 3: Clean the Project**
 
@@ -127,6 +129,7 @@ wget -q https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_
 
 <img width="1771" height="87" alt="image" src="https://github.com/user-attachments/assets/3dcb1b07-c2c2-4cd8-b22c-ccfbe5419ff7" />
 
+#
 
 **Step 5: Extract the GitLeaks File**
 
@@ -138,6 +141,7 @@ tar -xzf gitleaks_8.30.1_linux_x64.tar.gz gitleaks
 
 <img width="1771" height="87" alt="image" src="https://github.com/user-attachments/assets/672c762b-0eaa-48c2-a7fa-4dc82ab7bf42" />
 
+#
 
 **Step 6: Remove the Downloaded Archive**
 
@@ -149,6 +153,7 @@ sudo rm -f gitleaks_8.30.1_linux_x64.tar.gz
 
 <img width="1118" height="375" alt="image" src="https://github.com/user-attachments/assets/35b26519-8c17-4f2c-9477-b661295defef" />
 
+#
 
 **Step 7: Install GitLeaks**
 
@@ -169,6 +174,7 @@ The installed version was displayed as `8.30.1`.
 
 <img width="1125" height="135" alt="image" src="https://github.com/user-attachments/assets/bfab446f-a07d-4b87-9b50-ec10c14fea08" />
 
+#
 
 **Step 8: Perform the Initial Secret Scan**
 
@@ -180,6 +186,7 @@ gitleaks detect --source .
 
 <img width="816" height="238" alt="image" src="https://github.com/user-attachments/assets/190c27fc-ff7a-42d6-ba2e-a3d98c0a3c38" />
 
+#
 
 **Step 9: Run a Verbose Scan**
 
@@ -195,6 +202,8 @@ gitleaks detect --source . --verbose
 
 <img width="1857" height="566" alt="image" src="https://github.com/user-attachments/assets/6119055d-b9e9-434f-9c2c-68468a840dd3" />
 
+#
+
 **Step 10: Open the Files Containing Secrets**
 
 Open each file reported by GitLeaks using the nano editor.
@@ -205,6 +214,7 @@ nano <file-path-of-the-leak>
 
 <img width="1135" height="100" alt="image" src="https://github.com/user-attachments/assets/87690eba-31f3-4cc8-ba8e-0e4e6d24eca4" />
 
+#
 
 **Step 11: Remove Exposed Credentials**
 
@@ -225,6 +235,7 @@ These placeholders should be connected to environment variables or a secrets man
 
 <img width="1917" height="786" alt="image" src="https://github.com/user-attachments/assets/ac124603-cdbb-4d87-a90a-25b84f8ee4cf" />
 
+#
 
 **Step 12: Scan the Project Again**
 
@@ -236,6 +247,7 @@ gitleaks dir -v --redact .
 
 <img width="1110" height="801" alt="image" src="https://github.com/user-attachments/assets/1afe17e4-fb42-431b-9412-ade30f69a426" />
 
+#
 
 **Step 13: Repeat the Remediation Process**
 
@@ -267,12 +279,15 @@ Continue this process until no secrets are detected in the scanned directory.
 
 #
 
-<img width="1255" height="1112" alt="image" src="https://github.com/user-attachments/assets/265ab33e-3c04-4aaa-94cb-4754849b3555" />
 
 
 **Step 14: Verify the Final Result**
 
 After removing the detected secrets, perform the scan again and verify that the project directory has no remaining detected secrets.
+
+<img width="1255" height="1112" alt="image" src="https://github.com/user-attachments/assets/265ab33e-3c04-4aaa-94cb-4754849b3555" />
+
+#
 
 ## 9. Conclusion
 
