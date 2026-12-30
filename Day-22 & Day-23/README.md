@@ -107,17 +107,39 @@ This stage performs three important operations:
 
 This allows Jenkins to automate the process of publishing the Docker image after it has been built.
 
+<img width="1906" height="1026" alt="image" src="https://github.com/user-attachments/assets/922dfb97-ada8-466d-9557-24fb744e7e37" />
+
+#
+
 **Step 4: Opening Jenkins Credentials**
 
 To allow Jenkins to access Docker Hub, I opened **Manage Jenkins** and selected **Credentials** under the Security section.
 
 Credentials are used to securely store login information required by Jenkins while executing pipeline tasks.
 
+<img width="1896" height="982" alt="Screenshot 2026-12-27 174157" src="https://github.com/user-attachments/assets/09925c4f-45fd-43de-88fa-4c35c320ecac" />
+
+#
+
+<img width="1911" height="1026" alt="Screenshot 2026-12-27 174241" src="https://github.com/user-attachments/assets/d5716cbd-5726-42ff-9a26-7a599d1e2e57" />
+
+#
+
+<img width="1907" height="897" alt="day22   23 start" src="https://github.com/user-attachments/assets/f29335f1-08b2-4af4-b589-f4628c772cee" />
+
+#
+
 **Step 5: Selecting the Credential Type**
 
 In the Add Credentials window, I selected **Username with password** as the credential type.
 
 This option allows Jenkins to store the Docker Hub username and password together.
+
+#
+
+<img width="690" height="762" alt="Screenshot 2026-12-27 174314" src="https://github.com/user-attachments/assets/9c035a89-6285-4dd2-8e34-567b848e855b" />
+
+#
 
 **Step 6: Entering Docker Hub Login Details**
 
@@ -130,11 +152,23 @@ I also configured the following details:
 
 The credential ID is used in the Jenkins pipeline script to access the stored Docker Hub login details.
 
+#
+
+<img width="723" height="842" alt="Screenshot 2026-12-27 174815" src="https://github.com/user-attachments/assets/78ed1ce4-a686-4044-b49b-60e9f2601bc3" />
+
+#
+
 **Step 7: Verifying the Credentials**
 
 After saving the credentials, I returned to the Credentials page.
 
 I verified that the `docker-cred` credential was successfully created and displayed in the list.
+
+#
+
+<img width="1902" height="706" alt="Screenshot 2026-12-27 174850" src="https://github.com/user-attachments/assets/b71ad321-8092-4b62-b946-54f4c06fa93d" />
+
+#
 
 **Step 8: Checking the Docker Deploy Stage Error**
 
@@ -143,6 +177,20 @@ I triggered the Jenkins pipeline build. The build failed during the Docker Deplo
 I opened the Console Output to identify the reason for the failure. The error indicated that the container name `workshop-app` was already in use.
 
 This happened because a container with the same name already existed, and Docker could not create another container using that name.
+
+#
+
+<img width="1908" height="987" alt="Screenshot 2026-12-27 175018" src="https://github.com/user-attachments/assets/202d5cfb-9274-44e9-be17-5152b3a3e01e" />
+
+#
+
+<img width="1885" height="892" alt="Screenshot 2026-12-27 175048" src="https://github.com/user-attachments/assets/29516752-b988-469d-a29d-c77ef620a769" />
+
+#
+
+<img width="1905" height="822" alt="Screenshot 2026-12-27 175229" src="https://github.com/user-attachments/assets/83e58786-0d53-402e-b236-c5eab8795b6c" />
+
+#
 
 **Step 9: Updating the Docker Pipeline Stages**
 
@@ -154,6 +202,12 @@ The Docker Deploy stage was configured to run the container on port `8081`.
 
 This updated the pipeline so that the latest application image could be built and deployed.
 
+#
+
+<img width="1868" height="1015" alt="Screenshot 2026-12-27 175715" src="https://github.com/user-attachments/assets/8e3105ee-8cca-4bf7-8f18-b8632103e5ff" />
+
+#
+
 **Step 10: Running the Jenkins Pipeline Successfully**
 
 After updating the pipeline script, I triggered another build using **Build Now**.
@@ -161,6 +215,12 @@ After updating the pipeline script, I triggered another build using **Build Now*
 The build completed successfully. All stages, starting from Git Checkout to Docker Push, showed green status.
 
 This confirmed that the pipeline executed successfully.
+
+#
+
+<img width="1807" height="812" alt="Screenshot 2026-12-27 180708" src="https://github.com/user-attachments/assets/f768896c-e0c2-4ea6-aa96-9a53a1682975" />
+
+#
 
 **Step 11: Verifying the Docker Hub Repository**
 
@@ -170,15 +230,13 @@ I checked the repositories and verified that the `saiviharika/workshop-app` repo
 
 This confirmed that the Docker image had been pushed to Docker Hub.
 
-**Step 12: Opening the Jenkins Nodes Section**
+#
 
-After completing the Docker Push configuration, I started configuring a Jenkins agent.
+<img width="1896" height="690" alt="Screenshot 2026-12-27 180810" src="https://github.com/user-attachments/assets/eeaa8988-c965-4d7a-a0f1-f186639c57d0" />
 
-I opened **Manage Jenkins** and selected **Nodes**.
+#
 
-The Nodes section is used to manage the machines connected to Jenkins and configure additional agents for executing build tasks.
-
-**Step 13: Creating a New EC2 Instance**
+**Step 12: Creating a New EC2 Instance**
 
 I opened the AWS Management Console and started creating a new EC2 instance with the name `slave-1`.
 
@@ -186,7 +244,13 @@ I selected Ubuntu Server 26.04 LTS as the operating system for the new instance.
 
 This instance was created to be used as a Jenkins agent machine.
 
-**Step 14: Selecting the Instance Type and Key Pair**
+#
+
+<img width="1257" height="931" alt="Screenshot 2026-12-27 181934" src="https://github.com/user-attachments/assets/5322e78f-26f6-4e58-8d7e-bbf2c641fb2a" />
+
+#
+
+**Step 13: Selecting the Instance Type and Key Pair**
 
 During the EC2 instance configuration, I selected the following options:
 
@@ -195,7 +259,13 @@ During the EC2 instance configuration, I selected the following options:
 
 The instance type determines the computing resources available to the machine, while the key pair is used for secure SSH access.
 
-**Step 15: Configuring Network and Storage Settings**
+#
+
+<img width="1162" height="667" alt="Screenshot 2026-12-27 181946" src="https://github.com/user-attachments/assets/1088626c-3d38-484d-87ea-87b689e4471d" />
+
+#
+
+**Step 14: Configuring Network and Storage Settings**
 
 I configured the networking and storage details for the new EC2 instance.
 
@@ -209,6 +279,34 @@ The following settings were selected:
 
 After configuring these options, I proceeded with the instance creation.
 
+#
+
+<img width="1878" height="870" alt="Screenshot 2026-12-27 181952" src="https://github.com/user-attachments/assets/216d7005-0ab4-4e26-9995-9379ac546279" />
+
+#
+
+<img width="1130" height="823" alt="Screenshot 2026-12-27 183405" src="https://github.com/user-attachments/assets/8c230dd7-1fc7-4a08-b9d9-d30a0ecdf652" />
+
+#
+
+**Step 15: Opening the Jenkins Nodes Section**
+
+After completing the Docker Push configuration, I started configuring a Jenkins agent.
+
+I opened **Manage Jenkins** and selected **Nodes**.
+
+The Nodes section is used to manage the machines connected to Jenkins and configure additional agents for executing build tasks.
+
+#
+
+<img width="268" height="186" alt="Screenshot 2026-12-27 181149" src="https://github.com/user-attachments/assets/fbca3126-bf4c-4984-8415-506ea0906a01" />
+
+#
+
+<img width="1842" height="676" alt="Screenshot 2026-12-27 181234" src="https://github.com/user-attachments/assets/a0b18b03-4005-4d10-a3bb-e9515b164f78" />
+
+#
+
 **Step 16: Adding a New Node in Jenkins**
 
 I returned to the Jenkins Nodes page.
@@ -217,6 +315,12 @@ Initially, only the Built-In Node was displayed. I selected the **New Node** opt
 
 This option allows Jenkins to connect to another machine and use it for build execution.
 
+#
+
+<img width="1897" height="597" alt="Screenshot 2026-12-27 181259" src="https://github.com/user-attachments/assets/438aded1-7c23-45f6-918d-4ac0a3134342" />
+
+#
+
 **Step 17: Configuring the New Node**
 
 I entered the node name as `slave-1`.
@@ -224,6 +328,12 @@ I entered the node name as `slave-1`.
 For the node type, I selected **Permanent Agent**.
 
 A permanent agent is a node that remains configured in Jenkins and can be used whenever it is available for executing assigned tasks.
+
+#
+
+<img width="1271" height="662" alt="Screenshot 2026-12-27 182310" src="https://github.com/user-attachments/assets/4704aa4e-621a-4acf-89f3-f806495e79d4" />
+
+#
 
 **Step 18: Configuring Agent Details**
 
@@ -238,6 +348,12 @@ The settings were:
 
 The remote root directory specifies the working location on the agent machine. The label helps identify and select the agent in the Jenkins pipeline.
 
+#
+
+<img width="1387" height="607" alt="image" src="https://github.com/user-attachments/assets/78c9ccff-c97d-4fd1-9c8e-609ee6f71515" />
+
+#
+
 **Step 19: Configuring SSH Connection**
 
 I selected **Launch agents via SSH** as the launch method.
@@ -248,6 +364,28 @@ I also selected the non-verifying host key strategy and configured the agent to 
 
 This configuration allows the Jenkins controller to establish an SSH connection with the agent machine.
 
+#
+
+<img width="1677" height="830" alt="Screenshot 2026-12-27 182601" src="https://github.com/user-attachments/assets/c08e11bd-5ab6-49ca-bb41-07aad49fe20c" />
+
+#
+
+<img width="692" height="752" alt="Screenshot 2026-12-27 182621" src="https://github.com/user-attachments/assets/f14c4cee-6635-4d98-962d-b229be054123" />
+
+#
+
+<img width="658" height="950" alt="Screenshot 2026-12-27 182841" src="https://github.com/user-attachments/assets/0a06424f-32e1-4bb7-9ee9-e5dd16c8a409" />
+
+#
+
+<img width="1887" height="948" alt="Screenshot 2026-12-27 184037" src="https://github.com/user-attachments/assets/0e694eca-3ba9-4df2-9f2b-0445ad307ec2" />
+
+#
+
+<img width="1901" height="978" alt="Screenshot 2026-12-27 184045" src="https://github.com/user-attachments/assets/a3455cc0-7a28-4445-9fdd-2465d84e5bba" />
+
+#
+
 **Step 20: Checking the Added Node**
 
 After saving the configuration, I returned to the Jenkins Nodes list.
@@ -255,6 +393,12 @@ After saving the configuration, I returned to the Jenkins Nodes list.
 The newly created `jenkins-slave-1` node was visible. However, its system details were still showing as N/A.
 
 This indicated that the agent was not yet fully connected to Jenkins.
+
+#
+
+<img width="1752" height="591" alt="Screenshot 2026-12-27 184141" src="https://github.com/user-attachments/assets/3f4ccd92-a4e1-4fca-ba30-8b95f5b70457" />
+
+#
 
 **Step 21: Identifying the Agent Connection Issue**
 
@@ -264,6 +408,12 @@ The node was showing as offline. Jenkins displayed an error indicating that it h
 
 This showed that the agent connection was not successful and required further configuration.
 
+#
+
+<img width="1903" height="631" alt="Screenshot 2026-12-27 184453" src="https://github.com/user-attachments/assets/34903865-589f-48e1-8ea1-bc23da500037" />
+
+#
+
 **Step 22: Taking the Agent Temporarily Offline**
 
 I opened the option to take `jenkins-slave-1` temporarily offline.
@@ -271,6 +421,16 @@ I opened the option to take `jenkins-slave-1` temporarily offline.
 The page provided an optional field to enter the reason for taking the node offline.
 
 This option can be used when an agent needs maintenance or when its configuration needs to be checked.
+
+#
+
+<img width="1915" height="567" alt="Screenshot 2026-12-27 184528" src="https://github.com/user-attachments/assets/fea5dfc0-97ed-44f0-a56a-6ff2f1fe68e7" />
+
+#
+
+<img width="1911" height="552" alt="Screenshot 2026-12-27 184542" src="https://github.com/user-attachments/assets/b605b78c-ff6e-418b-be9e-dde6b994f305" />
+
+#
 
 **Step 23: Updating Packages on the Slave Machine**
 
@@ -283,6 +443,12 @@ sudo apt update
 ```
 
 This command refreshes the available package information so that the required software can be installed.
+
+#
+
+<img width="1816" height="420" alt="Screenshot 2026-12-27 185119" src="https://github.com/user-attachments/assets/d65b4c2b-057b-4b55-b5ae-702cc6348e06" />
+
+#
 
 **Step 24: Installing Docker on the Slave Machine**
 
